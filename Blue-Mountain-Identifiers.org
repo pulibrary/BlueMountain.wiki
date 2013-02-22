@@ -1,1 +1,1 @@
-[[Home][This is a link]]
+How do you link to another wiki page?
