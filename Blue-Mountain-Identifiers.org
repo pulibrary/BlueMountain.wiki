@@ -1,2 +1,48 @@
-** Blue Mountain Identifiers (bmtnids)
-Here's a reference to [[Home][the wiki home page]]
+* Blue Mountain Identifiers (bmtnids)
+  Blue Mountain is a /database/ of magazines: that is, it is a
+  system that links information together.  In order to link
+  information about specific objects -- magazine titles, magazine
+  issues, etc. -- Blue Mountain must assign a /unique identifier/ to
+  each one.  (This is a well-known feature of information
+  science.)
+  
+  Blue Mountain adopts the [[http://en.wikipedia.org/wiki/Uniform_Resource_Name][Universal Resource Name]] conventions
+  (URN) to compose unique identifiers for /titles/ and /issues/, as
+  well as for the metadata records (METS and MODS) used to encode
+  information about them.
+  
+  A /Journal Title/ is the journal or magazine as a whole, as opposed
+  to discrete volumes or issues -- the entire run of the magazine.
+  Blue Mountain assigns a sequential /blue mountain identifier/, or
+  /bmtnid/ to each title.  The bmtnid will take the form /bmtnNNN/,
+  where NNN is a hexavigesimal number (e.g., /aaa/, /aab/, /aac/,
+  etc.).[fn:1] Blue Mountain will maintain bmtnids in a /project
+  registry/, a file maintained with other administrative files.
+** Identifiers and Naming Conventions
+   Blue Mountain assigns a URI to each magazine, magazine issue,
+   METS, and MODS record it maintains:
+
+   #+BEGIN_EXAMPLE
+   <BMTNPREFIX>  ::= "urn:PUL:bluemountain"
+   <DATESTRING>  ::= CCYY-MM-DD | CCYY-MM | CCYY
+   <ISSUEINDEX>  ::= <0-9><0-9>
+   <BMTNID>      ::= "bmtn" <a-z><a-z><a-z>
+   <ISSUID>      ::= <BMTNID> "_" <DATESTRING> "_" <ISSUEINDEX>
+
+   <TITLEURI>    ::= <BMTNPREFIX> ":" <BMTNID>
+   <ISSUEURI>    ::= <BMTNPREFIX> ":" <ISSUEID>
+
+   
+   <TITLEMETSURI> ::= <BMTNPREFIX> ":td:" <BMTNID>
+   <ISSUEMETSURI> ::= <BMTNPREFIX> ":td:" <ISSUEID>
+
+   <TITLEMODSURI> ::= <BMTNPREFIX> ":dmd:" <BMTNID>
+   <ISSUEMODSURI> ::= <BMTNPREFIX> ":dmd:" <ISSUEID>
+   #+END_EXAMPLE
+   
+   This syntax is explained below.
+
+
+** Footnotes
+[fn:1] This convention has been adopted to suport the naming conventions
+in Veridian, which prohibit the use of integers in identifiers.
