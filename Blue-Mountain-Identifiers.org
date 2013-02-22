@@ -1,1 +1,2 @@
-How do you link to another wiki page?
+** Blue Mountain Identifiers (bmtnids)
+Here's a reference to [[Home][the wiki home page]]
