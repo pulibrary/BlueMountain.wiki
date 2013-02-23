@@ -1,2 +1,77 @@
 * File Names
-this is text.
+  Names of Blue Mountain files will be constructed using
+  [[wiki/Blue Mountain Identifiers][ Blue Mountain Identifers]] with the following extensions.
+
+** Image File Names
+   #+BEGIN_EXAMPLE
+   <EXTENSION> ::= "tif" | "jp2"
+   <IMGINDEX>  ::= <0-9><0-9><0-9>
+   <FILENAME>  ::= <ISSUEID> "_" <IMGINDEX> "." <EXTENSION>
+   #+END_EXAMPLE
+
+  Image files shall be named /issueid_nnn.jp2/ or /issueid_nnn.tif/,
+  where
+  - /issuid/ is the identifier of the issue;
+  - /nnn/ is a three-digit number indicating the location of the
+    image file in the sequence of image files (not necessarily the
+    number printed on the page that has been photographed);
+  - /jp2/ is the conventional file extension for JPEG2000 files.
+  - /tif/ is the conventional file extension for TIFF files.
+
+  For example,
+  #+BEGIN_EXAMPLE
+  bmtnaad_1925-06-03_01_001.jp2
+  bmtnaad_1925-06-03_01_002.jp2
+  ...
+  #+END_EXAMPLE
+** ALTO File Names
+   #+BEGIN_EXAMPLE
+   <EXTENSION> ::= "alto.xml"
+   <IMGINDEX>  ::= <0-9><0-9><0-9>
+   <FILENAME>  ::= <ISSUEID> "_" <IMGINDEX> "." <EXTENSION>
+   #+END_EXAMPLE
+
+  ALTO files shall be named /issueid_nnn.alto.xml/, where
+  - /issuid/ is the identifier of the issue
+  - /nnn/ is a three-digit number corresponding to the sequence
+    number of the image file to which this ALTO file corresponds
+  - /alto/ indicates the schema used to encode the document
+  - /xml/ indicates the format of the file.
+
+  For example,
+  #+BEGIN_EXAMPLE
+  bmtnaad_1925-06-03_01_001.alto.xml
+  bmtnaad_1925-06-03_01_002.alto.xml
+  ...
+  #+END_EXAMPLE
+** METS File Names
+   #+BEGIN_EXAMPLE
+   <EXTENSION> ::= "mets.xml"
+   <FILENAME>  ::= <ISSUEID>  "." <EXTENSION>
+   #+END_EXAMPLE
+
+  METS files shall be named /issueid.mets.xml/, where
+  - /issueid/ is the identifier of the issue
+  - /mets/ indicates the schema used to encode the document
+  - /xml/ indicates the format of the file.
+  
+  For example,
+  #+BEGIN_EXAMPLE
+  bmtnaad_1925-06-03_01.mets.xml
+  #+END_EXAMPLE
+** PDF File Names
+   #+BEGIN_EXAMPLE
+   <EXTENSION> ::= "pdf"
+   <FILENAME>  ::= <ISSUEID> "." <EXTENSION>
+   #+END_EXAMPLE
+
+  PDF files shall be named /issueid.pdf/, where
+  - /issueid/ is the identifier of the issue
+  - /pdf/ indicates the format of the file.
+  
+  For example,
+  #+BEGIN_EXAMPLE
+  bmtnaad_1925-06-03_01.pdf
+  #+END_EXAMPLE
+
+  
