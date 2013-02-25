@@ -21,10 +21,7 @@
 ** Issue Objects
    Representations of periodical issues.  Issue objects comprise the
    following:
-    - preservation-quality images :: high-quality TIFF files ('master
-	 TIFFs'), produced according to local best practices and in
-	 conformance with the FADGI standards
-	 (http://www.digitizationguidelines.gov/guidelines/digitize-technical.html).
+    - preservation-quality images :: high-quality TIFF files ('master TIFFs'), produced according to local best practices and in conformance with the FADGI standards (http://www.digitizationguidelines.gov/guidelines/digitize-technical.html).
     - generative image derivatives :: more manageable forms of the
 	 master TIFFs, meant to serve as the source for online
 	 deliverables, etc.  Encoded in the JPEG2000 format, according
