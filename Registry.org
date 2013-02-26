@@ -10,7 +10,6 @@
 | bmtnaah | MA                                                                  | 5787934 | Marquand | Hungarian, German       |                     690 |                     |             |
 | bmtnaai | Poesia                                                              |  256977 | Marquand | Italian, English        |                    1652 |                     |             |
 | bmtnaaj | Surréalisme                                                         | 5850790 | Marquand | French                  |                      16 |                     |             |
-| bmtnaak | De Stijl                                                            | 6551051 | Marquand | Dutch                   |                      24 |                     |             |
 | bmtnaal | Sturm-Buhne                                                         | 3027214 | Marquand | German                  |                      32 |                     |             |
 | bmtnaam | Veshch                                                              | 1807963 | Marquand | Russian, German, French |                      72 |                     |             |
 | bmtnaan | Volne smery                                                         | 5653725 | Marquand | Czech                   |                   11961 |                     |             |
