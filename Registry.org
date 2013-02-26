@@ -1,10 +1,10 @@
 * Registry
 | bmtnid  | journal                                                             |    bbid | location | language(s)             | extent (in page images) | extent at Princeton | to be added |
 |---------+---------------------------------------------------------------------+---------+----------+-------------------------+-------------------------+---------------------+-------------|
-| bmtnaab | Action                                                              | 4545005 | Marquand | French                  |                     942 |                     |             |
+| bmtnaab | Action                                                              | 4545005 | Marquand | French                  |                     918 |                     |             |
 | bmtnaac | La Cité                                                             | 6425485 | Marquand | French                  |                    4059 |                     |             |
 | bmtnaad | Le coeur à barbe                                                    | 4939605 | Marquand | French                  |                       8 |                     |             |
-| bmtnaae | Dada                                                                | 4809270 | Marquand | French, Italian, German |                      94 |                     |             |
+| bmtnaae | Dada                                                                | 4809270 | Marquand | French, Italian, German |                      94 |                     | 40            |
 | bmtnaaf | l'elan                                                              | 4608240 | Marquand | French                  |                     254 |                     |             |
 | bmtnaag | Klingen                                                             | 5332913 | Marquand | Danish                  |                     770 |                     |             |
 | bmtnaah | MA                                                                  | 5787934 | Marquand | Hungarian, German       |                     690 |                     |             |
