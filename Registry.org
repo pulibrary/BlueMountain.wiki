@@ -16,7 +16,7 @@
 | bmtnaao | 291                                                                 | 4826219 | RBSC     | English                 |                      30 |                     |             |
 | bmtnaap | Broom                                                               | 2003805 | RBSC     | English                 |                    2550 |                     |             |
 | bmtnaaq | Bruno's Weekly                                                      |  202730 | RBSC     | English                 |              1234 (est) |                     |             |
-| bmtnaar | East & West                                                         |  563971 | RBSC     | English                 |               500 (est) |                     |             |
+| bmtnaar | East & West                                                         |  563971 | RBSC     | English                 |               480 |          360           |        120     |
 | bmtnaas | Les Entretiens                                                      | 1112475 | RBSC     | French                  |               2871(est) |                     |             |
 | bmtnaat | The Glebe                                                           |  560596 | RBSC     | English                 |               538 (est) |                     |             |
 | bmtnaau | The Mask                                                            | 2005411 | RBSC     | English                 |              2370 (est) |                     |             |
