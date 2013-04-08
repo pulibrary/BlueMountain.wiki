@@ -1,6 +1,7 @@
-    ( Greater detail to come. )
-
-    The metadata for the title will be encapsulated in a title-level
-    METS record: the title-level descriptive metadata (either as an
-    embedded MODS record or pointed to), a pointer to the
-    bibliographic history, and (possibly) pointers to issue-level metadata.
+* Title Level METS
+  ( Greater detail to come. )
+  
+  The metadata for the title will be encapsulated in a title-level
+  METS record: the title-level descriptive metadata (either as an
+  embedded MODS record or pointed to), a pointer to the bibliographic
+  history, and (possibly) pointers to issue-level metadata.
