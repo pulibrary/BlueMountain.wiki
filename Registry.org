@@ -32,9 +32,9 @@
 | bmtnabe | Pan                                                                          |          5496789 | Marquand | German                  |                         |                     |             |
 | bmtnabf | Ver Sacrum                                                                   |          5568400 | Marquand | German                  |                         |                     |             |
 | bmtnabg | Der Sturm                                                                    |          2980652 | Marquand | German                  |                    4859 |                     |             |
-| bmtnabh | Le Mecure (SIM)                                                              |          2507544 | Mendel   | French                  |                    5174 |                     |             |
+| bmtnabh | Le Mercure (SIM)                                                             |          2507544 | Mendel   | French                  |                 ~10,000 |                     |             |
 | bmtnabi | Niederrheinische Musik-Zeitung                                               |          2510441 | Mendel   | German                  |                    4366 |                     |             |
-| bmtnabj | Revue d'histoire et de critique musicales (changes name to La Revue Muscale) | 1951501,19151502 | Mendel   | French                  |                   10327 |                     |             |
+| bmtnabj | Revue d'histoire et de critique musicales (changes name to La Revue Muscale) | 1951501,19151502 | Mendel   | French                  |                   ~7000 |                     |             |
 | bmtnabk | Umělecký mĕsíčník                                                            |          6086734 | Marquand | Czech                   |                     976 |                     |             |
 
 
