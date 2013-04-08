@@ -4,7 +4,7 @@
   separate wiki pages, as listed below.
 
   - METS
-    - [[profiles/mets-title-level.org][Title-Level]] :: A METS document encapsulating information about
+    - [[wiki/profiles/mets title level][Title-Level]] :: A METS document encapsulating information about
                      the magazine title as a whole.
     - Issue-Level :: A METS document encapsulating information about
                      an individual issue of a magazine.
