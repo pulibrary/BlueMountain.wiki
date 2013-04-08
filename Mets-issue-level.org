@@ -1,1 +1,2 @@
-Checking something
+* Checking something
+This is a test
