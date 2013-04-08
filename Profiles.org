@@ -6,7 +6,7 @@
   - METS
     - [[wiki/profiles/mets title level][Title-Level]] :: A METS document encapsulating information about
                      the magazine title as a whole.
-    - Issue-Level :: A METS document encapsulating information about
+    - [[wiki/profiles/mets issue level][Issue-Level]] :: A METS document encapsulating information about
                      an individual issue of a magazine.
   - MODS
     - Title-Level :: A MODS document encapsulating descriptive
