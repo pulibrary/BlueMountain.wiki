@@ -228,6 +228,24 @@
      point to an external METS document representing each issue,
      rather than representing the issues explicitly in line.
 
+     #+BEGIN_SRC xml
+       <structMap TYPE="Logical">
+         <div TYPE="BoundVolume">
+           <div TYPE="FrontMatter"/>
+           <div TYPE="BodyMatter">
+             <div TYPE="BoundIssue" LABEL="Volume 1, Number 1" DMDID="v.issue1" ORDER="1">
+               <mptr LOCTYPE="URN" xlink:href="urn:PUL:bluemountain:td:bmtnabc_1873-07-01_01"/>
+             </div>
+             <div TYPE="BoundIssue" LABEL="Volume 1, Number 2" DMDID="v.issue1" ORDER="2">
+               <mptr LOCTYPE="URN" xlink:href="urn:PUL:bluemountain:td:bmtnabc_1873-07-15_01"/>
+             </div>
+           </div>
+           <div TYPE="BackMatter"/>
+         </div>
+       </structMap>
+     #+END_SRC
+***** <div TYPE="
+
 
 *** Bound Issues
     The typical content of a Bound Volume.
