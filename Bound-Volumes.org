@@ -60,8 +60,8 @@
    designing and creating new kinds of virtual objects for the Blue
    Mountain collection:
 
-    - A new docWorks configuration must be designed and implemented,
-      with the help of CCS;
+    - A new docWorks configuration (and perhaps two) must be designed
+      and implemented, with the help of CCS;
     - DDD must be trained to use it;
     - Veridian must be configured to handle it.
 
@@ -73,7 +73,10 @@
                       out), and often containing supplementary
                       material (indexes, prefaces, additional front-
                       and back-matter).
-   - Bound Issues :: The issues collected in a bound volume.
+   - Bound Issues :: The issues collected in a bound volume.  They
+                     differ from Free Issues, because they may be
+                     missing covers and advertisements that were
+                     published in the free edition.
 
 *** Bound Volumes
 **** DmdSec
@@ -181,13 +184,10 @@
       volume not part of any issue -- title pages, dedications, etc.
 ***** <div TYPE="BodyMatter" />
       Contains the main contents of the volume, usually magazine
-      issues.  In order to keep the size of the volume METS
-      manageable, a <mets:mptr/> element is used to point to an
-      external METS document representing each issue, rather than
-      representing the issues explicitly in line.
+      issues.  
 
       #+BEGIN_SRC xml
-        <div TYPE="BodyMatter" LABEL="Body Matter" ORDER=">
+        <div TYPE="BodyMatter" LABEL="Body Matter" ORDER="3">
           <!-- First issue -->
           <div TYPE="BoundIssue" DMDID="v.issue1" LABEL="Issue 1" ORDER="1">
             <div TYPE="Page" LABEL="Page" ORDER="1">
@@ -199,6 +199,7 @@
             <div TYPE="Page" LABEL="Page" ORDER="3">
               <fptr FILEID="img13"/>
             </div>
+            <!-- remaining pages of the issue -->
           </div>
           <!-- Second issue -->
           <div TYPE="BoundIssue" DMDID="v.issue1" LABEL="Issue 1" ORDER="2">
@@ -211,6 +212,7 @@
             <div TYPE="Page" LABEL="Page" ORDER="3">
               <fptr FILEID="img13"/>
             </div>
+            <!-- remaining pages of the issue -->
           </div>
           <!-- remaining issues -->
         </div>
@@ -221,7 +223,11 @@
       volume not part of any issue -- indexes, etc.
 **** Logical StructMap
      Not sure yet what to do with the Logical StructMap: it should
-     almost certainly be based on <mptr>s.
+     almost certainly be based on <mptr>s.  In order to keep the size
+     of the volume METS manageable, a <mets:mptr/> element is used to
+     point to an external METS document representing each issue,
+     rather than representing the issues explicitly in line.
+
 
 *** Bound Issues
     The typical content of a Bound Volume.
@@ -280,5 +286,14 @@
                    </role>
                  </name>
                </relatedItem>
+       
+               <!-- Remaining item-level constituents go here. -->
+       
+             </mods>
+           </xmlData>
+         </mdWrap>
+       </dmdSec>
      #+END_SRC
 *** Free Issues
+    These are the issues Blue Mountain has already been digitizing:
+    physically free-standing, with covers and advertising.
