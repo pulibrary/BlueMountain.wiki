@@ -79,53 +79,65 @@
                      published in the free edition.
 
 *** Bound Volumes
-**** DmdSec
-     A MODS record whose constitutents are pointers to issue-level
-     MODS records. We now make use of the /series/ type of
-     relatedItem to indicate what magazine the volume contains. (NB:
-     we must retrospectively modify all the MODS records we've
-     created for the unbound issues to use this element.)
+**** <dmdSec>s
+***** <dmdSec> for the Volume
+      The Volume-level METS encapsulates the MODS record for the
+      volume itself:
 
-     #+BEGIN_SRC xml
-       <mdWrap MDTYPE="MODS">
-         <xmlData>
-           <mods xmlns="http://www.loc.gov/mods/v3" ID="v">
-             <recordInfo>
-               <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabc_1873_01</recordIdentifier>
-             </recordInfo>
-             <identifier type="bmtn">urn:PUL:bluemountain:bmtnabc_1873_01</identifier>
-             <titleInfo>
-               <nonSort>La</nonSort>
-               <title>Chronique Musicale</title>
-             </titleInfo>
-       
-             <relatedItem type="series" ID="v.series" xlink:href="urn:PUL:bluemountain:bmtnabc">
-               <recordInfo>
-                 <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabc</recordIdentifier>
-               </recordInfo>
-               <mods:part type="volume">
-                 <mods:detail type="volume">
-                   <mods:number>1</mods:number>
-                 </mods:detail>
-               </mods:part>
-             </relatedItem>
-       
-             <mods:relatedItem ID="v.issue1" type="constituent"
-                               xlink:href="urn:PUL:bluemountain:bmtnabc_1873-07-01_01">
-               <mods:recordInfo>
-                 <mods:recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabc_1873-07-01_01</mods:recordIdentifier>
-               </mods:recordInfo>
-               <mods:part type="issue" order="1"/>
-             </mods:relatedItem>
-       
-             <mods:relatedItem ID="v.issue2" type="constituent"
-                               xlink:href="urn:PUL:bluemountain:bmtnabc_1873-07-15_01">
-               <mods:recordInfo>
-                 <mods:recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabc_1873-07-15_01</mods:recordIdentifier>
-               </mods:recordInfo>
-               <mods:part type="issue" order="2"/>
-             </mods:relatedItem>
-     #+END_SRC
+      #+BEGIN_SRC xml
+        <dmdSec ID="theVolume">
+          <mdWrap MDTYPE="MODS">
+            <xmlData>
+              <mods xmlns="http://www.loc.gov/mods/v3" ID="v">
+                <recordInfo>
+                  <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabc_1873_01</recordIdentifier>
+                </recordInfo>
+                <identifier type="bmtn">urn:PUL:bluemountain:bmtnabc_1873_01</identifier>
+                <genre>Periodicals-Volume</genre>
+                <titleInfo>
+                  <nonSort>La</nonSort>
+                  <title>Chronique Musicale</title>
+                </titleInfo>
+        
+                <relatedItem type="series" ID="v.series" xlink:href="urn:PUL:bluemountain:bmtnabc">
+                  <recordInfo>
+                    <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabc</recordIdentifier>
+                  </recordInfo>
+                  <part type="volume">
+                    <detail type="volume">
+                      <number>1</number>
+                    </detail>
+                  </part>
+                </relatedItem>
+              </mods>
+            </xmlData>
+          </mdWrap>
+        </dmdSec>
+      #+END_SRC
+***** A <dmdSec> for each bound issue
+      For each issue in the bound volume, the METS contains a pointer
+      to the MODS record corresponding to the issue.
+
+      #+BEGIN_SRC xml
+        <dmdSec ID="issue1">
+          <mdRef LOCTYPE="URN" MDTYPE="MODS" xlink:href="urn:PUL:bluemountain:dmd:bmtnabc_1873-07-01_01"/>
+        </dmdSec>
+        <dmdSec ID="issue2">
+          <mdRef LOCTYPE="URN" MDTYPE="MODS" xlink:href="urn:PUL:bluemountain:dmd:bmtnabc_1873-07-15_01"/>
+        </dmdSec>
+        <dmdSec ID="issue3">
+          <mdRef LOCTYPE="URN" MDTYPE="MODS" xlink:href="urn:PUL:bluemountain:dmd:bmtnabc_1873-08-01_01"/>
+        </dmdSec>
+        <dmdSec ID="issue4">
+          <mdRef LOCTYPE="URN" MDTYPE="MODS" xlink:href="urn:PUL:bluemountain:dmd:bmtnabc_1873-08-15_01"/>
+        </dmdSec>
+        <dmdSec ID="issue5">
+          <mdRef LOCTYPE="URN" MDTYPE="MODS" xlink:href="urn:PUL:bluemountain:dmd:bmtnabc_1873-09-01_01"/>
+        </dmdSec>
+        <dmdSec ID="issue6">
+          <mdRef LOCTYPE="URN" MDTYPE="MODS" xlink:href="urn:PUL:bluemountain:dmd:bmtnabc_1873-09-15_01"/>
+        </dmdSec>
+      #+END_SRC
 
 **** FileSec
      The <fileSec> contains pointers to all the files comprising the
@@ -179,6 +191,7 @@
           <div TYPE="Page" />
         </div>      
       #+END_SRC
+
 ***** <div TYPE="FrontMatter" />
       Contains a set of pages comprising the front matter of the
       volume not part of any issue -- title pages, dedications, etc.
@@ -222,11 +235,10 @@
       Contains a set of pages comprising the back matter of the
       volume not part of any issue -- indexes, etc.
 **** Logical StructMap
-     Not sure yet what to do with the Logical StructMap: it should
-     almost certainly be based on <mptr>s.  In order to keep the size
-     of the volume METS manageable, a <mets:mptr/> element is used to
-     point to an external METS document representing each issue,
-     rather than representing the issues explicitly in line.
+     In order to keep the size of the volume METS manageable, a
+     <mets:mptr/> element is used to point to an external METS
+     document representing each issue, rather than representing the
+     issues explicitly in line.
 
      #+BEGIN_SRC xml
        <structMap TYPE="Logical">
@@ -244,8 +256,6 @@
          </div>
        </structMap>
      #+END_SRC
-***** <div TYPE="
-
 
 *** Bound Issues
     The typical content of a Bound Volume.
