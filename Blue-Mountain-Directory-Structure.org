@@ -28,12 +28,13 @@
    Metadata will be organized as a hierarchy of files and
    directories, like this:
    #+BEGIN_EXAMPLE
-   - periodicals/
-     - bmtnID/
-       - bmtnID.mets.xml
-       - bmtnID.mods.xml
-       - bmtnID.tei.xml
-       - issues/
+  - metadata/
+    - periodicals/
+      - bmtnID/
+	- bmtnID.mets.xml
+	- bmtnID.mods.xml
+	- bmtnID.tei.xml
+	- issues
    #+END_EXAMPLE
    The issues/ directory will be organized by publication date,
    following the same convention as that used for constructing
@@ -89,4 +90,4 @@
 		   - bmtnid_issueid_002.jp2
 		   - bmtnid_issueid_003.jp2
    #+END_EXAMPLE
-
+   
