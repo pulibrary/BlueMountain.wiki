@@ -1,6 +1,11 @@
 * Title Level METS
   ( Greater detail to come. )
   
+  Thinking in terms of FRBR:
+
+  - 
+
+
   The metadata for the title will be encapsulated in a title-level
   METS record: the title-level descriptive metadata (either as an
   embedded MODS record or pointed to), a pointer to the bibliographic

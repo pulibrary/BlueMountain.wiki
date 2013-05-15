@@ -1,79 +1,137 @@
 * Issue-Level METS
+  Thinking in terms of FRBR's Group 1 entities (Work, Expression, Manifestation, Item):
+  - The *work* is the intellectual notion of a particular issue: "The
+    third issue of /Dada/ appeared in December, 1918."
+  - The *expression* is the abstract realization of the work in some form: the
+    French version of /Dada 4-5/, for example, contains different
+    articles from the X version.
+  - The *manifestation* is the physical embodiment of an expression:
+    the French issuance of /Dada 4-5/.
+  - The *item* is the physical copy. The files are likewise items.
+
+
    The metadata for each issue shall be encapsulated in a METS
    record.  A skeleton sample of such a record is the following:
 
    #+BEGIN_SRC xml
-<?xml version="1.0" encoding="UTF-8"?>
-<mets xmlns="http://www.loc.gov/METS/"
-      xmlns:xlink="http://www.w3.org/1999/xlink"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd" 
-      TYPE="Magazine"
-      OBJID="urn:PUL:bluemountain:bmtnaad_1925-06-03_01"
-      LABEL="vozrozhdenie_1925-06-03_01">
-  <metsHdr>
-    <agent ROLE="CREATOR" TYPE="ORGANIZATION">
-      <name>Princeton University Library, Digital Initiatives</name>
-    </agent>
-    <metsDocumentID TYPE="URN">urn:PUL:bluemountain:td:bmtnaad_1925-06-03_01</metsDocumentID>
-  </metsHdr>
-  <dmdSec ID="dmd1">
-    <mdWrap MDTYPE="MODS">
-      <xmlData>
-	<!-- MODS record goes here -->
-      </xmlData>
-    </mdWrap>
-  </dmdSec>
-
-    <!--Use a single administrative section (<amdSec>) as a 
-	wrapper for the technical metadata for all the images-->
-  <amdSec>
-    <techMD ID="techmd1">
-      <!-- technical metadata (MIX) for first image -->
-      <mdWrap MDTYPE="NISOIMG">
-	<!-- The technical metadata docWorks provides goes here -->
-      </mdWrap>
-    </techMD>
-    <techMD ID="techmd2">
-      <!-- technical metadata for the second image -->
-      <mdWrap MDTYPE="NISOIMG"/>
-    </techMD>
-    
-    <!-- <techMD> elements for remaining image files -->
-  </amdSec>
-
-  <fileSec>
-    <fileGrp ID="IMGGRP" USE="Images">
-
-      <!-- Note that the AMDID attribute contains the ID of the
-      <techMD> element corresponding to the file. Note, too,
-      the use of the GROUPID attribute, which groups together
-      the image file and its corresponding ALTO file. -->
-
-      <file ID="IMG001" AMDID="techmd1" GROUPID="page1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-	<FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_001.jp2"/>
-      </file>
-      <file ID="IMG002" AMDID="techmd2" GROUPID="page2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-	<FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_002.jp2"/>
-      </file>
-    </fileGrp>
-
-    <fileGrp ID="ALTOGRP" USE="OCR">
-      <file ID="ALTO001" GROUPID="page1" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-	<FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_001.alto.xml"/>
-      </file>
-      <file ID="ALTO002" GROUPID="page2" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-	<FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_002.alto.xml"/>
-      </file>
-    </fileGrp>
-  </fileSec>
-  <structMap TYPE="PHYSICAL">
-    <div/>
-  </structMap>
-  <structMap TYPE="LOGICAL">
-    <div/>
-  </structMap>
-</mets>
+     <?xml version="1.0" encoding="UTF-8"?>
+     <mets xmlns="http://www.loc.gov/METS/"
+           xmlns:xlink="http://www.w3.org/1999/xlink"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd" 
+           TYPE="Magazine"
+           OBJID="urn:PUL:bluemountain:bmtnaad_1925-06-03_01"
+           LABEL="vozrozhdenie_1925-06-03_01">
+       <metsHdr>
+         <agent ROLE="CREATOR" TYPE="ORGANIZATION">
+           <name>Princeton University Library, Digital Initiatives</name>
+         </agent>
+         <metsDocumentID TYPE="URN">urn:PUL:bluemountain:td:bmtnaad_1925-06-03_01</metsDocumentID>
+       </metsHdr>
+       <dmdSec ID="dmd1">
+         <mdWrap MDTYPE="MODS">
+           <xmlData>
+             <!-- MODS record goes here -->
+           </xmlData>
+         </mdWrap>
+       </dmdSec>
+     
+         <!--Use a single administrative section (<amdSec>) as a 
+             wrapper for the technical metadata for all the images in a group-->
+       <amdSec ID="amdSec1">
+         <techMD ID="techmd1">
+           <!-- technical metadata (MIX) for first image -->
+           <mdWrap MDTYPE="NISOIMG">
+             <!-- The technical metadata docWorks provides goes here -->
+           </mdWrap>
+         </techMD>
+         <techMD ID="techmd2">
+           <!-- technical metadata for the second image -->
+           <mdWrap MDTYPE="NISOIMG"/>
+         </techMD>
+         
+         <!-- <techMD> elements for remaining image files in this group -->
+       </amdSec>
+     
+       <amdSec ID="amdSec2">
+         <!-- <techMD> elements for generative image files -->
+       </amdSec>
+     
+       <amdSec ID="amdSec3">
+         <!-- <techMD> elements for preservation image files -->
+       </amdSec>
+     
+       <amdSec ID="amdSec4">
+         <!-- <techMD> elements for delivery PDF files -->
+       </amdSec>
+     
+       <amdSec ID="amdSec5">
+         <!-- <techMD> elements for high-resolution PDF files -->
+       </amdSec>
+     
+       <fileSec>
+         <fileGrp ID="IMGGRP1" USE="Delivery Images">
+     
+           <!-- Note that the AMDID attribute contains the ID of the
+           <techMD> element corresponding to the file. Note, too,
+           the use of the GROUPID attribute, which groups together
+           the image file, other resolutions, and its corresponding ALTO file. -->
+     
+           <file ID="IMG001" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/delivery/bmtnaad_1925-06-03_01_001.jp2"/>
+           </file>
+           <file ID="IMG002" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/delivery/bmtnaad_1925-06-03_01_002.jp2"/>
+           </file>
+         </fileGrp>
+     
+         <fileGrp ID="IMGGRP2" USE="Generative Images">
+     
+           <file ID="IMG003" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/generative/bmtnaad_1925-06-03_01_001.jp2"/>
+           </file>
+           <file ID="IMG004" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/generative/bmtnaad_1925-06-03_01_002.jp2"/>
+           </file>
+         </fileGrp>
+     
+         <fileGrp ID="IMGGRP3" USE="Preservation Images">
+     
+           <file ID="IMG005" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/tiff" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01_001.tif"/>
+           </file>
+           <file ID="IMG006" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/tiff" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01_002.tif"/>
+           </file>
+         </fileGrp>
+     
+         <fileGrp ID="PDFGRP1" USE="low-resolution PDF"> 
+           <file ID="PDF01"  MIMETYPE="application/pdf" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01.pdf"/>
+           </file>
+     
+         <fileGrp ID="PDFGRP2" USE="high-resolution PDF"> 
+           <file ID="PDF02"  MIMETYPE="application/pdf" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01.pdf"/>
+           </file>
+         </fileGrp>
+     
+         <fileGrp ID="ALTOGRP" USE="OCR">
+           <file ID="ALTO001" GROUPID="page1" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_001.alto.xml"/>
+           </file>
+           <file ID="ALTO002" GROUPID="page2" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+             <FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_002.alto.xml"/>
+           </file>
+         </fileGrp>
+       </fileSec>
+       <structMap TYPE="PHYSICAL">
+         <div/>
+       </structMap>
+       <structMap TYPE="LOGICAL">
+         <div/>
+       </structMap>
+     </mets>
    #+END_SRC
 
    The root element <mets> contains these attributes:
@@ -104,13 +162,23 @@
    The record contains a single <dmdSec> element with an ID
    attribute of "dmd1"' it contains an embedded MODS record for the
    issue (described below).
-** <amdSec>
+** <amdSec ID="amdSecN"> elements
    The <amdSec> contains a /<techMD>/ element for each image file (a
    <mix> record).
+
+   There are five <amdSec>s in an issue-level METS file, one for the
+   files in each of the following groups:
+
+   1) Delivery-level jp2s
+   2) Generative jp2s
+   3) Preservation-level tifs
+   4) low-resolution issue-level PDF
+   5) high-resolution issue-level PDF
+
 ** <fileSec>
-   The fileSec comprises two /<fileGrp>/ elements: one for the
-   images and one for the ALTO records.
-*** <fileGrp ID="IMGGRP" USE="Images">
+   The fileSec comprises six /<fileGrp>/ elements: one for each of the
+   image groups above and one for the ALTO records.
+*** <fileGrp ID="IMGGRP1" USE="Delivery Images">
     The /IMGGRP/ file group contains <file> elements that indicate
     the location of each image file, with attributes linking the
     file to the corresponding technical metadata and to the
@@ -137,6 +205,18 @@
 		     #+BEGIN_EXAMPLE
 		     file://./bmtnaad_1925-06-03_01_001.jp2
 		     #+END_EXAMPLE
+*** <fileGrp ID="IMGGRP2" USE="Generative Images">
+    Like IMGGRP1 (Delivery Images) but corresponding to the
+    Generative JP2 images.
+*** <fileGrp ID="IMGGRP3" USE="Preservation Images">
+    Like IMGGRP1 (Delivery Images) but corresponding to the
+    Preservation tiff images.
+*** <fileGrp ID="PDFGRP1" USE="low-resolution PDF">
+    Contains a single <file> element corresponding to the
+    low-resolution PDF.
+*** <fileGrp ID="PDFGRP2" USE="high-resolution PDF">
+    Contains a single <file> element corresponding to the
+    high-resolution PDF.
 *** <fileGrp ID="ALTOGRP" USE="OCR">
     Like the /<fileGrp>/ for images, but corresponding to the ALTO
     files. (The ALTO files do not have technical metadata, so there
@@ -149,6 +229,22 @@
    reading order, and a /logical structMap/, which functions as an
    outline of the newspaper's contents.  Both of these are assembled
    by docWorks, using configuration rules.
+*** <structMap type="RESOURCE">
+    This structMap is a map of the entire object.  Each of the <div>s
+    corresponds to one of the file groups.
+#+BEGIN_SRC xml
+   <structMap TYPE="Resource">
+    <div LABEL="delivery formats">
+     <div LABEL="low-resolution PDF"></div>
+     <div LABEL="high-resolution PDF"></div>
+     <div LABEL="preservation TIFF"></div>
+     <div LABEL="delivery JP2"></div>
+     <div LABEL="generative JP2"></div>
+     <div LABEL="ALTO"></div>
+     <div LABEL="TEI-encoded"></div>
+    </div>
+   </structMap>
+#+END_SRC
 *** <structMap type="PHYSICAL">
 *** <structMap type="LOGICAL">
 **** The <div> hierarchy
