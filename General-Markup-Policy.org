@@ -1,3 +1,17 @@
+#+TITLE: Blue Mountain General Markup Policy
+#+DATE: <2013-05-31 Fri>
+#+AUTHOR: Cliff Wulfman
+#+EMAIL: cwulfman@Princeton.EDU
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
+#+OPTIONS: author:t c:nil creator:comment d:nil date:t e:t email:nil
+#+OPTIONS: f:t inline:t num:t p:nil pri:nil stat:t tags:not-in-toc
+#+OPTIONS: tasks:t tex:t timestamp:t toc:t todo:t |:t
+#+CREATOR: Emacs 24.3.1 (Org mode 8.0.2)
+#+DESCRIPTION:
+#+EXCLUDE_TAGS: noexport
+#+KEYWORDS:
+#+LANGUAGE: en
+#+SELECT_TAGS: export
 * General Markup Policy for Blue Mountain Magazines
 ** Preliminary
    For each title, Princeton will provide the following:
@@ -66,19 +80,18 @@
     and OutsideBackCover are set automatically in DPN. The operator
     shall verify if the types are correct in VPN and change if needed.
 ** VerifyPageHierarchy (VPH)
-   Add the following metadata, if available:
+   The Blue Mountain Project will supply /preliminary issue-level MODS
+   records/ for every batch.  Please consult the wiki page on
+   issue-level MODS for more details.  One of the important products
+   of DDD's conversion work is an updated version of this
+   issue-level MODS record, enhanced with /constituent-level/
+   metadata (the titles and creators of articles, illustrations,
+   etc.).  This enhanced MODS record will be output from docWorks,
+   embedded in the METS file.
 
-   - Publication Title
-   - Volume Number
-   - Issue Number
-   - Issue Date
+   Here is an example of a preliminary issue-level MODS record.   
 
-   This information will always be supplied by Princeton in the form
-   of /preliminary issue-level MODS/ (see below).
-
-   #+CAPTION: An example of a preliminary issue-level MODS record.
-   #+NAME: fig:prelim-mods
-   #+BEGIN_SRC xml -n -r
+   #+BEGIN_SRC xml
 <?xml version="1.0" encoding="UTF-8"?>
 <mods xmlns="http://www.loc.gov/mods/v3">
    <recordInfo>
@@ -87,18 +100,18 @@
    <identifier type="bmtn">urn:PUL:bluemountain:bmtnabh_1905-05-15_01</identifier>
    <typeOfResource>text</typeOfResource>
    <genre>Periodicals-Issue</genre>
-   <titleInfo lang="fre">                      (ref:titleInfo)
+   <titleInfo lang="fre">                      
       <nonSort>Le</nonSort>
       <title>Mercure Musical</title>
     </titleInfo>
    <part type="issue">
       <detail type="volume">
-	        <number>1</number>
-	        <caption>1re Année</caption>
+        <number>1</number>
+        <caption>1re Année</caption>
       </detail>
       <detail type="issue">
-	        <number>1</number>
-	        <caption>No. 1</caption>
+        <number>1</number>
+        <caption>No. 1</caption>
       </detail>
     </part>
    <originInfo>
@@ -114,8 +127,14 @@
 </mods>
    #+END_SRC
 
-*** Publication Title
-    Determine the Publication Title from the <titleInfo> element (see line [[(titleInfo)]] in [[fig:prelim-mods]] ).
+   In the VPH step, docWorks operators will record metadata about the
+   issue.   The following table shows how:
+
+   | docWorks metadata field | MODS metadata element                             |
+   |-------------------------+---------------------------------------------------|
+   | Volume Number           | part[@type='issue']/detail[@type='volume']/number |
+   | Issue Number            | part[@type='issue']/detail[@type='issue']/number  |
+   | Issue Date              | originInfo/dateIssued[@keyDate='yes']             |
 
 ** VerifyHiearchy (VH)
    Identify all components as either PubInfo, EditorialContent, or
