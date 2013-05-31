@@ -1,3 +1,5 @@
 * Home page
 
 This is the wiki for the Blue Mountain Project.  Not much to see yet, but you can read our evolving specifications, beginning with [[wiki/Blue Mountain Identifiers][Identifiers]].
+
+DDD operators will want to consult our [[General Markup Policy][General Markup Policy]].
