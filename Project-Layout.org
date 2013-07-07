@@ -1,2 +1,4 @@
 * Introduction
-The assets and supporting systems for the Blue Mountain Project are scattered; here is an attempt to identify them (and maybe rationalize them, too).
+  The assets and supporting systems for the Blue Mountain Project are
+  scattered; here is an attempt to identify them (and maybe
+  rationalize them, too).
