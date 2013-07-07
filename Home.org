@@ -1,6 +1,6 @@
 * Home page
 
-This is the wiki for the Blue Mountain Project.  Browse the list of [[_pages][wiki pages]] for the wiki's contents.  Here are some particularly important pages:
+This is the wiki for the Blue Mountain Project.  Browse the list of [[wiki/_pages][wiki pages]] for the wiki's contents.  Here are some particularly important pages:
 
- - [[Registry][The Registry]].  A table of Blue Mountain's titles and various processing metadata.
- - [[General Markup Policy][General Markup Policy]]. For METS/ALTO operators.
+ - [[wiki/Registry][The Registry]].  A table of Blue Mountain's titles and various processing metadata.
+ - [[wiki/General Markup Policy][General Markup Policy]]. For METS/ALTO operators.
