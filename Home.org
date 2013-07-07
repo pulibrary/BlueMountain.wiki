@@ -1,5 +1,6 @@
 * Home page
 
-This is the wiki for the Blue Mountain Project.  Not much to see yet, but you can read our evolving specifications, beginning with [[wiki/Blue Mountain Identifiers][Identifiers]].
+This is the wiki for the Blue Mountain Project.  Browse the list of [[_pages][wiki pages]] for the wiki's contents.  Here are some particularly important pages:
 
-DDD operators will want to consult our [[General%20Markup%20Policy][General Markup Policy]].
+ - [[Registry][The Registry]].  A table of Blue Mountain's titles and various processing metadata.
+ - [[General Markup Policy][General Markup Policy]]. For METS/ALTO operators.
