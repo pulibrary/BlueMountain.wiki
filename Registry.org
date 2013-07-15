@@ -36,5 +36,9 @@
 | bmtnabi | Niederrheinische Musik-Zeitung                                               |          2510441 | Mendel   | German                  |                    4366 |                     |             |
 | bmtnabj | Revue d'histoire et de critique musicales (changes name to La Revue Muscale) | 1951501,19151502 | Mendel   | French                  |                   ~7000 |                     |             |
 | bmtnabk | Umělecký mĕsíčník                                                            |          6086734 | Marquand | Czech                   |                     976 |                     |             |
+| bmtnabl | Proverbe                                                                     |                  |          |                         |                         |                     |             |
+| bmtnabm | Nowa Sztuka                                                                  |                  |          |                         |                         |                     |             |
+| bmtnabn | Ultra                                                                        |                  |          |                         |                         |                     |             |
+
 
 
