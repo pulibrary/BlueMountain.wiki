@@ -2,8 +2,8 @@
 #+DATE: <2013-05-31 Fri>
 #+AUTHOR: Cliff Wulfman
 #+EMAIL: cwulfman@Princeton.EDU
-#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:t arch:headline
-#+OPTIONS: author:t c:nil creator:comment d:nil date:t e:t email:nil
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:nil arch:headline
+#+OPTIONS: author:nil c:nil creator:comment d:nil date:t e:t email:nil
 #+OPTIONS: f:t inline:t num:t p:nil pri:nil stat:t tags:not-in-toc
 #+OPTIONS: tasks:t tex:t timestamp:t toc:t todo:t |:t
 #+CREATOR: Emacs 24.3.1 (Org mode 8.0.2)
@@ -64,7 +64,6 @@
      |----------------------+---------------+------------------------------------------|
      | <20>                 |               | <40>                                     |
      | Sponsored Ad (Advertisement Copy) | Advertisement | An often-heterogenous zone of mixed typography, graphics, and layout whose function is to draw attention to some event, product, or service.  /Sponsored/ advertisements are those advertisements that appear in the magazine because an outside agency (a company, a theater, a publisher) has paid for it to appear.  Ads may appear anywhere, but most often they appear in groups at the end of a magazine issue.  They are often boxed.  They may be any size -- from a few inches to a partial or full page. |
-     |                      |               |                                          |
 
 
 *** Zone Types to Ignore

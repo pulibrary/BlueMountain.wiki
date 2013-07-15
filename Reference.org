@@ -1,3 +1,18 @@
+#+TITLE: Blue Mountain Reference
+#+DATE: <2013-07-10 Wed>
+#+AUTHOR: Cliff Wulfman
+#+EMAIL: cwulfman@Princeton.EDU
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:nil arch:headline
+#+OPTIONS: author:t c:nil creator:comment d:nil date:t e:t email:nil
+#+OPTIONS: f:t inline:t num:t p:nil pri:nil stat:t tags:not-in-toc
+#+OPTIONS: tasks:t tex:t timestamp:t toc:t todo:t |:t
+#+CREATOR: Emacs 24.3.1 (Org mode 8.0.5)
+#+DESCRIPTION:
+#+EXCLUDE_TAGS: noexport
+#+KEYWORDS:
+#+LANGUAGE: en
+#+SELECT_TAGS: export
+
 * Blue Mountain Reference
   This is the reference document for the Blue Mountain Project.
 ** Identifiers and Naming Conventions
