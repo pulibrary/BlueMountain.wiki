@@ -7,14 +7,14 @@
   - title-level descriptive metadata :: A detailed, machine-readable
        description of the periodical as a whole.  Encoded in MODS for
        compatibility with library systems, but translatable into other
-       formats (e.g., TEI) -- /bmtnid.mods.xml/.
+       formats (e.g., TEI).
 
   - title-level bibliography :: An article-level prose description.
-       (/bmtnid.tei.xml/)
+       (bmtnid.tei.xml)
 
   - title-level metadata wrapper :: Pulls together the title-level
-       metadata, the bibliography, and the issue-level metadata
-       (/bmtnid.mets.xml/)
+       metadata, the bibliography, and the issue-level metadata.
+
 
   - issues :: one or more Issue Objects.
 

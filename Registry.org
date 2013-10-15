@@ -39,6 +39,7 @@
 | bmtnabl | Proverbe                                                                     |                  |          |                         |                         |                     |             |
 | bmtnabm | Nowa Sztuka                                                                  |                  |          |                         |                         |                     |             |
 | bmtnabn | Ultra                                                                        |                  |          |                         |                         |                     |             |
+| bmtnabo | 7 dnei M.K.T.                                                                |          7649172 |          | Russian                 |                         |                     |             |
 
 
 
