@@ -9,7 +9,7 @@
   This memo is not a general introduction to typography; what I want
   to examine is the way the printers and designers of the magazines
   we are digitizing used *heads* to organize content, to make it
-  easier for DDD's operators to understand how to zone and process
+  easier for docWorks operators to understand how to zone and process
   the Blue Mountain magazines.
 
 ** Heads are Layout
