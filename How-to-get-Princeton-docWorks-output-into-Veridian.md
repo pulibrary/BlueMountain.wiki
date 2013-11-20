@@ -22,7 +22,10 @@ git checkout localnew
 
 Step 3: Prepare for ingest on libserv14
   Update the git repository (do this as the dlconsulting user)
-  Copy astore files from diglibdata1/bluemountain/astore to /usr/share/Bluemountain
+  Copy astore files from diglibdata1/bluemountain/astore to /usr/share/Bluemountain.  Must do this as root and then change permissions.  For example,
+cd /usr/share/BlueMountain/astore/periodicals/
+[root@libserv14 periodicals]# rsync -avz /mnt/ddd/bluemountain/deliveries/batch05/Niederrheinische_Musik-Zeitung/astore/periodicals/bmtnabi .
+
 
 
 
