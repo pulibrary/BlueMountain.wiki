@@ -37,7 +37,7 @@
 | bmtnabj | Revue d'histoire et de critique musicales (changes name to La Revue Muscale) | 1951501,19151502 | Mendel   | French                  |                   ~7000 |                     |             |
 | bmtnabk | Umělecký mĕsíčník                                                            |          6086734 | Marquand | Czech                   |                     976 |                     |             |
 | bmtnabl | Proverbe                                                                     |                  |          |                         |                         |                     |             |
-| bmtnabm | Nowa Sztuka                                                                  |                  |          |                         |                         |                     |             |
+| bmtnabm | Nowa Sztuka                                                                  |          7292591 | Marquand |                         |                         |                     |             |
 | bmtnabn | Ultra                                                                        |                  |          |                         |                         |                     |             |
 | bmtnabo | 7 dnei M.K.T.                                                                |          7649172 |          | Russian                 |                         |                     |             |
 
