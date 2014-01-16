@@ -14,7 +14,16 @@
 #+SELECT_TAGS: export
 
 * Blue Mountain Reference
-  This is the reference document for the Blue Mountain Project.
+  This is the reference document for the Blue Mountain Project.  It is
+  maintained as an [[http://orgmode.org/][org file]] in the Blue Mountain project wiki.  As of
+  this writing (2014-01-16) GitHub's Gollum wiki engine does an
+  adequate, if less-than-perfect, job of rendering org syntax into
+  HTML, but there are glitches, and the lack of an auto-generated
+  table of contents makes it somewhat difficult to navigate from the
+  wiki's browser interface.  The curious (and determined) may clone
+  the Blue Mountain wiki and use org-mode's own translators to
+  generate nicer HTML (or latex, or odt, etc.) -- or they can simply
+  read the document in Emacs!
 
 
 ** Blue Mountain Identifiers, URIs, and Naming Conventions
