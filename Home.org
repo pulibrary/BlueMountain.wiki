@@ -5,21 +5,7 @@
   important pages:
 
   - [[wiki/Registry][The Registry]].  A table of Blue Mountain's titles and various processing metadata.
+  - [[wiki/Reference][Reference]].  The primary reference document for the Blue Mountain Project.
   - [[wiki/General Markup Policy][General Markup Policy]]. For METS/ALTO operators.
-
-  In addition, those wanting to learn about Blue Mountain's technical
-  specfications will want to review the following pages:
-
-  - [[wiki/Blue Mountain Objects][Blue Mountain Objects]]. An overview of the object types in Blue
-    Mountain's repository.
-
-  - [[wiki/Blue Mountain Directory Structure][Blue Mountain Directory Structure]]. Reviews the layout of a Blue
-    Mountain installation.
-
-  - [[wiki/Blue Mountain Identifiers][Blue Mountain Identifiers]].  Describes the naming
-    conventions Blue Mountain uses to identify its resources.
-
-  - [[wiki/File Names][File Names]].  A formal description of Blue Mountain's file-naming
-    conventions.
 
 
