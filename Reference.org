@@ -50,7 +50,7 @@
    <DATESTRING>   ::=   CCYY-MM-DD | CCYY-MM | CCYY
    <ISSUEINDEX>   ::=   <0-9><0-9>
    <ISSUANCE>     ::=   <DATESTRING> "_" <ISSUEINDEX>
-   <ISSUID>       ::=   <BMTNID> "_" <ISSUANCE>
+   <ISSUEID>       ::=   <BMTNID> "_" <ISSUANCE>
 
    <TITLEURI>     ::=   <BMTNPREFIX> ":" <BMTNID>
    <ISSUEURI>     ::=   <BMTNPREFIX> ":" <ISSUEID>
@@ -206,12 +206,6 @@
    | issue METS id | urn:PUL:bluemountain:td:bmtnaad_1920-04_01  |
    | issue MODS id | urn:PUL:bluemountain:dmd:bmtnaad_1920-04_01 |
    |---------------+---------------------------------------------|
-
-
-
-
-   
-   
 
 ** File Names
    Names of Blue Mountain files will be constructed using
