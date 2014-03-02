@@ -28,7 +28,7 @@
 | bmtnaba | Signature                                                                    |          2612861 | RBSC     | English                 |               100 (est) |                     |             |
 | bmtnabb | Zeit-Echo                                                                    |           761427 | RBSC     | German                  |               493 (est) |                     |             |
 | bmtnabc | La Chronique musicale                                                        |          1929000 | Mendel   | French                  |                    3929 |                     |             |
-| bmtnabd | Dalibor                                                                      |               86 | Mendel   | Czech                   |                    1808 |                     |             |
+| bmtnabd | Dalibor                                                                      |               86, 4040, 4064 | Mendel   | Czech                   |                    1808 |                     |             |
 | bmtnabe | Pan                                                                          |          5496789 | Marquand | German                  |                         |                     |             |
 | bmtnabf | Ver Sacrum                                                                   |          5568400 | Marquand | German                  |                         |                     |             |
 | bmtnabg | Der Sturm                                                                    |          2980652 | Marquand | German                  |                    4859 |                     |             |
