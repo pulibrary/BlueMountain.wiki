@@ -38,7 +38,7 @@
 | bmtnabk | Umělecký mĕsíčník                                                            |          6086734 | Marquand | Czech                   |                     976 |                     |             |
 | bmtnabl | Proverbe                                                                     |                  |          |                         |                         |                     |             |
 | bmtnabm | Nowa Sztuka                                                                  |          7292591 | Marquand |                         |                         |                     |             |
-| bmtnabn | Ultra                                                                        |                  |          |                         |                         |                     |             |
+| bmtnabn | Ultra                                                                        |   7292092               |          |                         |                         |                     |             |
 | bmtnabo | 7 dnei M.K.T.                                                                |          7649172 |          | Russian                 |                         |                     |             |
 
 
