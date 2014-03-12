@@ -89,7 +89,7 @@
    An advertisement is a kind of notification.
 
 ** Exercise 1
-
+#+BEGIN_EXAMPLE
    :publication rdf:type rdfs:Class.
    :periodical rdf:type rdfs:Class.
    :magazine rdf:type rdfs:Class.
@@ -106,3 +106,4 @@
    :organization rdf:type rdfs:Class.
 
    :publisher rdf:type rdfs:Class.
+#+END_EXAMPLE
