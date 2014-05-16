@@ -1,3 +1,7 @@
+# Ingesting METS/ALTO from DDD
+1. Create a tarball of the delivery in diglibdata1/ddd/bluemountain/deliveries.  This tarball is the backup of exactly what DDD delivered. You're going to be moving files into different places next, so you want to be able to get back to the original delivery state.
+
+# Ingesting Locally-Produced METS/ALTO
 Step 1: Copy output files from lib-docworks1 to diglibdata1 (Isilon).
 
 One method: mount ddd@diglibdata1.princeton.edu on one of the docWorks workstations, then copy from lib-docworks1/OUT.
