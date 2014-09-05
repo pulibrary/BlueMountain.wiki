@@ -39,7 +39,7 @@
 | bmtnabl | Proverbe                       |        4818266          |  Graphic Arts        |                         |                      54 |        |             | ark:/88435/mp48sf15b |                                                                                                                      |
 | bmtnabm | Nowa Sztuka                    |          7292591 | Marquand |                         |                      86 |        |             | ark:/88435/gx41mk234 |                                                                                                                      |
 | bmtnabn | Ultra                          |          7292092 | Marquand         |                         |                         |        |             | ark:/88435/np193b56f | http://bluemountain.princeton.edu/bluemtn/cgi-bin/bluemtn?a=cl&cl=CL1&sp=bmtnabn&e=-------en-20--1--txt-IN-----      |
-| bmtnabo | 7 dnei M.K.T.                  |          7649172 |          | Russian                 |                         |        |             | ark:/88435/c534fq319 |                                                                                                                      |
-
+| bmtnabo | 7 dnei M.K.T.                  |          7649172 |          | Russian                 |                         |        |             | ark:/88435/c534fq319 
+| bmtn | Marionnette.                  |          2074707 |          | English                 |                         |        |             | 
 
 
