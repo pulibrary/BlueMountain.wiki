@@ -1,6 +1,6 @@
 * File Names
   Names of Blue Mountain files will be constructed using
-  Blue Mountain Identifiers with the following extensions.
+  [[https://github.com/pulibrary/BlueMountain/wiki/Blue-Mountain-Identifiers-and-Naming-Conventions][Blue Mountain Identifiers]] with the following extensions.
 
 ** Image File Names
    #+BEGIN_EXAMPLE
