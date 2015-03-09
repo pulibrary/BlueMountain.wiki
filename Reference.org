@@ -13,6 +13,8 @@
 #+LANGUAGE: en
 #+SELECT_TAGS: export
 
+WARNING: THIS DOCUMENT IS UNDER REVISION AND WILL SOON BE REPLACED.
+
 * Blue Mountain Reference
   This is the reference document for the Blue Mountain Project.  It is
   maintained as an [[http://orgmode.org/][org file]] in the Blue Mountain project wiki.  As of
