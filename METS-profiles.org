@@ -39,7 +39,7 @@
             xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd" 
             TYPE="Magazine"
             OBJID="urn:PUL:bluemountain:bmtnaad_1925-06-03_01"
-            LABEL="vozrozhdenie_1925-06-03_01">
+            LABEL="bmtnaad_1925-06-03_01">
        	<metsHdr>
           <agent ROLE="CREATOR" TYPE="ORGANIZATION">
             <name>Princeton University Library, Digital Initiatives</name>
@@ -47,11 +47,11 @@
           <metsDocumentID TYPE="URN">urn:PUL:bluemountain:td:bmtnaad_1925-06-03_01</metsDocumentID>
        	</metsHdr>
        	<dmdSec ID="dmd1">
-          <mdWrap MDTYPE="MODS">
-            <xmlData>
-              <!-- MODS record goes here -->
-            </xmlData>
-          </mdWrap>
+         <mdWrap MDTYPE="MODS">
+          <xmlData>
+           <!-- MODS record goes here -->
+          </xmlData>
+         </mdWrap>
        	</dmdSec>
        	
           <!--Use a single administrative section (<amdSec>) as a 

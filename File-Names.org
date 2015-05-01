@@ -1,3 +1,17 @@
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:nil arch:headline
+#+OPTIONS: author:t c:nil creator:nil d:(not "LOGBOOK") date:t e:t
+#+OPTIONS: email:nil f:t inline:t num:t p:nil pri:nil prop:nil stat:t
+#+OPTIONS: tags:t tasks:t tex:t timestamp:t title:t toc:t todo:t |:t
+#+TITLE: Blue Mountain File Names
+#+DATE: <2015-05-01 Fri>
+#+AUTHOR: Clifford Wulfman
+#+EMAIL: cwulfman@ltopwulfman.Princeton.EDU
+#+DESCRIPTION:
+#+KEYWORDS:
+#+LANGUAGE: en
+#+SELECT_TAGS: export
+#+EXCLUDE_TAGS: noexport
+#+CREATOR: Emacs 24.5.1 (Org mode 8.3beta)
 * File Names
   Names of Blue Mountain files will be constructed using
   [[https://github.com/pulibrary/BlueMountain/wiki/Blue-Mountain-Identifiers-and-Naming-Conventions][Blue Mountain Identifiers]] with the following extensions.

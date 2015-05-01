@@ -47,6 +47,7 @@
    but will more likely be a bit more sophisticated.
 
    bluemountain.princeton.edu/issues/bmtnaab/1920/02/_01
+
 ** Designing a Resource-Oriented Architecture
    Richardson & Ruby's /Restful Web Services/ is a well-respected
    introduction to designing and implementing Resource-Oriented

@@ -1,3 +1,18 @@
+#+TITLE: Blue Mountain Arrangement and Directory Structure
+#+DATE: <2015-03-14 Sat>
+#+AUTHOR: Cliff Wulfman
+#+EMAIL: cwulfman@Princeton.EDU
+#+OPTIONS: ':nil *:t -:t ::t <:t H:3 \n:nil ^:nil arch:headline
+#+OPTIONS: author:t c:nil creator:comment d:nil date:t e:t email:nil
+#+OPTIONS: f:t inline:t num:t p:nil pri:nil stat:t tags:not-in-toc
+#+OPTIONS: tasks:t tex:t timestamp:t toc:t todo:t |:t
+#+CREATOR: Emacs 24.3.1 (Org mode 8.0.5)
+#+DESCRIPTION:
+#+EXCLUDE_TAGS: noexport
+#+KEYWORDS:
+#+LANGUAGE: en
+#+SELECT_TAGS: export
+
 The components of the journal object have different storage and access
 requirements.  Master TIFF files are very large binary files that will
 seldom be accessed but must be carefully preserved (they are expensive
@@ -31,26 +46,36 @@ vendor, and resource sharing, as stipulated in the grant.
    - periodicals/
      - bmtnID/
        - bmtnID.mets.xml
-       - bmtnID.mods.xml
-       - bmtnID.tei.xml
        - issues
   #+END_EXAMPLE
   The /issues/ directory will be organized by publication date,
   following the same convention as that used for constructing
-  identifiers.  So, for example,
+  identifiers.  So, for example, for bmtnabi_1859-01-05_01:
   #+BEGIN_EXAMPLE
   - bmtnabi/
     - issues/
       - 1859/
 	- 01/
 	  - 05_01/
-	    - bmtnid_issueid.mets.xml
-	    - bmtnid_issueid.mods.xml
-	    - bmtnid_issueid.tei.xml
+	    - bmtnabi_1859-01-05_01.mets.xml
 	    - alto/
-	      - bmtnid_issueid-001.alto.xml
-	      - bmtnid_issueid-002.alto.xml
+	      - bmtnabi_1859-01-05_01-001.alto.xml
+	      - bmtnabi_1859-01-05_01-002.alto.xml
   #+END_EXAMPLE
+
+  and for bmtnaam_1922-03_01:
+
+  #+BEGIN_EXAMPLE
+  - bmtnaam/
+    - issues/
+      - 1922/
+	- 03_01/
+	  - bmtnaam_1922-03_01.mets.xml
+	  - alto/
+	    - bmtnaam_1922-03_01-001.alto.xml
+	    - bmtnaam_1922-03_01-002.alto.xml
+  #+END_EXAMPLE
+
 * The Preservation Store
   The Preservation Store will be arranged as a filesystem mirroring
   the structure of the metadata tree and rooted at
