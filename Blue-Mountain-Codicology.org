@@ -1,0 +1,52 @@
+* Blue Mountain Codicology
+  The TEI has a rich language for describing source documents.  Let's
+  consider whether TEI is better suited for the description Steve
+  Ferguson has asked for: the relationship between the physical item
+  and the digital object.
+
+  Is the language of manuscript description (as opposed to manuscript
+  encoding) a good fit for describing magazines? We continue to
+  struggle with the nature of a magazine issue: the paper thing in the
+  vault. Our librarians see it one way; our curators another. Blue
+  Mountain's vision is mixed, and perhaps needs clarification.
+
+  On the one hand, we take the curator's view, and see the issue as a
+  particular object, albeit a specimen of a species. On the other, we
+  are more like Audubon or folks in a natural history museum: we are
+  producing a representative specimen for study, and in doing so we
+  haven't shied away from creating an idealized object composed of
+  pieces from various objects.
+
+  We can (and should) document the reconstruction we are doing, in the
+  metadata we produce.
+
+  A Google search for "codicology periodical studies" turns up a link
+  to a page from the Centre for Material Texts
+  <http://www.english.cam.ac.uk/cmt/?cat=5&paged=12> 
+
+  Ian Patterson is our guy! Here's his blurb from their page members
+  <http://www.english.cam.ac.uk/cmt/?page_id=6>:
+  #+BEGIN_QUOTE
+  As part of the work I do on literature and politics in
+  twentieth-century Britain and America, I have a longstanding
+  interest in the publication history of poetry and fiction in the
+  early and mid- twentieth century, particularly the more fugitive or
+  short-lived or eccentric periodicals and ephemera. This is shaped by
+  two impulses, one essentially bibliographical, the other aesthetic
+  and epistemological, which come together in a focus on the material
+  forms of publication and exchange. Small press publication, little
+  magazines, politically-inspired periodicals with a cultural bent,
+  pamphlets, and quotidian cultural and political commentary are my
+  main interest in this field, along with the networks of circulation
+  that sustain them; this is supplemented by a concern with
+  typography, book design, private presses (especially in the period
+  between 1918 and 1933) and patterns of patronage, translation and
+  literary agency. Although some of this takes the form of literary or
+  cultural history, I am also interested in the ways in which the
+  experience of the material form in which the text is read affects
+  and shapes the reader’s response to it. (I am also Keeper of the
+  Queens’ College Old Library.)
+  #+END_QUOTE
+
+
+
