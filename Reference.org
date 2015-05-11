@@ -282,7 +282,6 @@
   #+END_EXAMPLE
 
    
-
 * Blue Mountain Objects
   Blue Mountain is a database of /digital objects/: groupings of
   machine-readable files that together constitute a representation.
@@ -432,139 +431,131 @@
     bibliographic history, and (possibly) pointers to issue-level metadata.
 
 *** Issue-Level METS
-    Thinking in terms of FRBR's Group 1 entities (Work, Expression, Manifestation, Item):
-    - The *work* is the intellectual notion of a particular issue: "The
-      third issue of /Dada/ appeared in December, 1918."
-    - The *expression* is the abstract realization of the work in some form: the
-      French version of /Dada 4-5/, for example, contains different
-      articles from the X version.
-    - The *manifestation* is the physical embodiment of an expression:
-      the French issuance of /Dada 4-5/.
-    - The *item* is the physical copy. The files are likewise items.
-
-
      The metadata for each issue shall be encapsulated in a METS
      record.  A skeleton sample of such a record is the following:
 
      #+BEGIN_SRC xml
        <?xml version="1.0" encoding="UTF-8"?>
-       <mets xmlns="http://www.loc.gov/METS/"
+       <mets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns="http://www.loc.gov/METS/"
+             xmlns:mix="http://www.loc.gov/mix/"
              xmlns:xlink="http://www.w3.org/1999/xlink"
-             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-             xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd" 
+             xmlns:local="http://diglib.princeton.edu"
+             xmlns:mods="http://www.loc.gov/mods/v3"
+             xsi:schemaLocation="http://www.loc.gov/METS/ http://www.loc.gov/standards/mets/mets.xsd http://www.loc.gov/mix/ http://schema.ccs-gmbh.com/docworks/version20/mix_jp2.xsd http://www.loc.gov/mods/v3 http://www.loc.gov/standards/mods/v3/mods-3-4.xsd"
              TYPE="Magazine"
-             OBJID="urn:PUL:bluemountain:bmtnaad_1925-06-03_01"
-             LABEL="vozrozhdenie_1925-06-03_01">
-       	 <metsHdr>
+             OBJID="urn:PUL:periodicals:bluemountain:bmtnaap_1921-11_01">
+         <metsHdr>
            <agent ROLE="CREATOR" TYPE="ORGANIZATION">
              <name>Princeton University Library, Digital Initiatives</name>
+             <note>docWORKS-ID: 326971</note>
            </agent>
-           <metsDocumentID TYPE="URN">urn:PUL:bluemountain:td:bmtnaad_1925-06-03_01</metsDocumentID>
-       	 </metsHdr>
-       	 <dmdSec ID="dmd1">
-           <mdWrap MDTYPE="MODS">
-             <xmlData>
-               <!-- MODS record goes here -->
-             </xmlData>
-           </mdWrap>
-       	 </dmdSec>
-       	
-           <!--Use a single administrative section (<amdSec>) as a 
-               wrapper for the technical metadata for all the images in a group-->
-       	 <amdSec ID="amdSec1">
-           <techMD ID="techmd1">
-             <!-- technical metadata (MIX) for first image -->
-             <mdWrap MDTYPE="NISOIMG">
-               <!-- The technical metadata docWorks provides goes here -->
-             </mdWrap>
-           </techMD>
-           <techMD ID="techmd2">
-             <!-- technical metadata for the second image -->
-             <mdWrap MDTYPE="NISOIMG"/>
-           </techMD>
+           <metsDocumentID TYPE="URN">urn:PUL:bluemountain:td:bmtnaap_1921-11_01</metsDocumentID>
+         </metsHdr>
+                <dmdSec ID="dmd1">
+                  <mdWrap MDTYPE="MODS">
+                    <xmlData>
+                      <!-- MODS record goes here -->
+                    </xmlData>
+                  </mdWrap>
+                </dmdSec>
+        
+                  <!--Use a single administrative section (<amdSec>) as a 
+                      wrapper for the technical metadata for all the images in a group-->
+                <amdSec ID="amdSec1">
+                  <techMD ID="techmd1">
+                    <!-- technical metadata (MIX) for first image -->
+                    <mdWrap MDTYPE="NISOIMG">
+                      <!-- The technical metadata docWorks provides goes here -->
+                    </mdWrap>
+                  </techMD>
+                  <techMD ID="techmd2">
+                    <!-- technical metadata for the second image -->
+                    <mdWrap MDTYPE="NISOIMG"/>
+                  </techMD>
             
-           <!-- <techMD> elements for remaining image files in this group -->
-       	 </amdSec>
-       	
-       	 <amdSec ID="amdSec2">
-           <!-- <techMD> elements for generative image files -->
-       	 </amdSec>
-       	
-       	 <amdSec ID="amdSec3">
-           <!-- <techMD> elements for preservation image files -->
-       	 </amdSec>
-       	
-       	 <amdSec ID="amdSec4">
-           <!-- <techMD> elements for delivery PDF files -->
-       	 </amdSec>
-       	
-       	 <amdSec ID="amdSec5">
-           <!-- <techMD> elements for high-resolution PDF files -->
-       	 </amdSec>
-       	
-       	 <fileSec>
-           <fileGrp ID="IMGGRP1" USE="Delivery Images">
-       	
-             <!-- Note that the AMDID attribute contains the ID of the
-             <techMD> element corresponding to the file. Note, too,
-             the use of the GROUPID attribute, which groups together
-             the image file, other resolutions, and its corresponding ALTO file. -->
-       	
-             <file ID="IMG001" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/delivery/bmtnaad_1925-06-03_01_001.jp2"/>
-             </file>
-             <file ID="IMG002" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/delivery/bmtnaad_1925-06-03_01_002.jp2"/>
-             </file>
-           </fileGrp>
-       	
-           <fileGrp ID="IMGGRP2" USE="Generative Images">
-       	
-             <file ID="IMG003" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/generative/bmtnaad_1925-06-03_01_001.jp2"/>
-             </file>
-             <file ID="IMG004" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/generative/bmtnaad_1925-06-03_01_002.jp2"/>
-             </file>
-           </fileGrp>
-       	
-           <fileGrp ID="IMGGRP3" USE="Preservation Images">
-       	
-             <file ID="IMG005" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/tiff" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01_001.tif"/>
-             </file>
-             <file ID="IMG006" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/tiff" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01_002.tif"/>
-             </file>
-           </fileGrp>
-       	
-           <fileGrp ID="PDFGRP1" USE="low-resolution PDF"> 
-             <file ID="PDF01"  MIMETYPE="application/pdf" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01.pdf"/>
-             </file>
-       	
-           <fileGrp ID="PDFGRP2" USE="high-resolution PDF"> 
-             <file ID="PDF02"  MIMETYPE="application/pdf" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01.pdf"/>
-             </file>
-           </fileGrp>
-       	
-           <fileGrp ID="ALTOGRP" USE="OCR">
-             <file ID="ALTO001" GROUPID="page1" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_001.alto.xml"/>
-             </file>
-             <file ID="ALTO002" GROUPID="page2" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
-               <FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_002.alto.xml"/>
-             </file>
-           </fileGrp>
-       	 </fileSec>
-       	 <structMap TYPE="PHYSICAL">
-           <div/>
-       	 </structMap>
-       	 <structMap TYPE="LOGICAL">
-           <div/>
-       	 </structMap>
-       </mets>
+                  <!-- <techMD> elements for remaining image files in this group -->
+                </amdSec>
+        
+                <amdSec ID="amdSec2">
+                  <!-- <techMD> elements for generative image files -->
+                </amdSec>
+        
+                <amdSec ID="amdSec3">
+                  <!-- <techMD> elements for preservation image files -->
+                </amdSec>
+        
+                <amdSec ID="amdSec4">
+                  <!-- <techMD> elements for delivery PDF files -->
+                </amdSec>
+        
+                <amdSec ID="amdSec5">
+                  <!-- <techMD> elements for high-resolution PDF files -->
+                </amdSec>
+        
+                <fileSec>
+                  <fileGrp ID="IMGGRP1" USE="Delivery Images">
+        
+                    <!-- Note that the AMDID attribute contains the ID of the
+                    <techMD> element corresponding to the file. Note, too,
+                    the use of the GROUPID attribute, which groups together
+                    the image file, other resolutions, and its corresponding ALTO file. -->
+        
+                    <file ID="IMG001" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/delivery/bmtnaad_1925-06-03_01_001.jp2"/>
+                    </file>
+                    <file ID="IMG002" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/delivery/bmtnaad_1925-06-03_01_002.jp2"/>
+                    </file>
+                  </fileGrp>
+        
+                  <fileGrp ID="IMGGRP2" USE="Generative Images">
+        
+                    <file ID="IMG003" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/generative/bmtnaad_1925-06-03_01_001.jp2"/>
+                    </file>
+                    <file ID="IMG004" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/jp2" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/generative/bmtnaad_1925-06-03_01_002.jp2"/>
+                    </file>
+                  </fileGrp>
+        
+                  <fileGrp ID="IMGGRP3" USE="Preservation Images">
+        
+                    <file ID="IMG005" GROUPID="page1" AMDID="techmd1" MIMETYPE="image/tiff" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01_001.tif"/>
+                    </file>
+                    <file ID="IMG006" GROUPID="page2" AMDID="techmd2" MIMETYPE="image/tiff" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01_002.tif"/>
+                    </file>
+                  </fileGrp>
+        
+                  <fileGrp ID="PDFGRP1" USE="low-resolution PDF"> 
+                    <file ID="PDF01"  MIMETYPE="application/pdf" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/astore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01.pdf"/>
+                    </file>
+        
+                  <fileGrp ID="PDFGRP2" USE="high-resolution PDF"> 
+                    <file ID="PDF02"  MIMETYPE="application/pdf" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file:///usr/share/BlueMountain/pstore/periodicals/bmtnaad/issues/1925/06/03_01/bmtnaad_1925-06-03_01.pdf"/>
+                    </file>
+                  </fileGrp>
+        
+                  <fileGrp ID="ALTOGRP" USE="OCR">
+                    <file ID="ALTO001" GROUPID="page1" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_001.alto.xml"/>
+                    </file>
+                    <file ID="ALTO002" GROUPID="page2" MIMETYPE="text/xml" CHECKSUM="xxxx" CHECKSUMTYPE="SHA-1">
+                      <FLocat LOCTYPE="URL" xlink:href="file://.bmtnaad_1925-06-03_01_002.alto.xml"/>
+                    </file>
+                  </fileGrp>
+                </fileSec>
+                <structMap TYPE="PHYSICAL">
+                  <div/>
+                </structMap>
+                <structMap TYPE="LOGICAL">
+                  <div/>
+                </structMap>
+              </mets>
      #+END_SRC
 
      The root element <mets> contains these attributes:
@@ -997,68 +988,86 @@
     each magazine issue, so the issues may be searched and analyzed.
 
     #+BEGIN_SRC xml
-    	<mods xmlns="http://www.loc.gov/mods/v3">
+	<mods xmlns="http://www.loc.gov/mods/v3">
 	  <recordInfo>
-	    <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabg_1911-01-05_01</recordIdentifier>
+	    <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnaap_1921-11_01</recordIdentifier>
 	  </recordInfo>
-	  <identifier type="bmtn">urn:PUL:bluemountain:bmtnabg_1911-01-05_01</identifier>
+	  <identifier type="bmtn">urn:PUL:bluemountain:bmtnaap_1921-11_01</identifier>
 	  <typeOfResource>text</typeOfResource>
 	  <genre>Periodicals-Issue</genre>
 	  <titleInfo>
-	    <title>Der Sturm</title>
-	    <subTitle>Wochenschrift für Kultur und die Künste</subTitle>
+	    <title>Broom</title>
 	  </titleInfo>
+	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                     type="personal"
+                     authority="viaf"
+                     valueURI="http://viaf.org/viaf/278935970">
+	    <displayForm>Harold A. Loeb</displayForm>
+	    <role>
+	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
+	    </role>
+	  </mods:name>
+	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                     type="personal"
+                     authority="viaf"
+                     valueURI="http://viaf.org/viaf/5727003">
+	    <displayForm>Alfred Kreymborg</displayForm>
+	    <role>
+	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
+	    </role>
+	  </mods:name>
+	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                     type="personal"
+                     authority="viaf"
+                     valueURI="http://viaf.org/viaf/5727003">
+	    <displayForm>Alfred Kreymborg</displayForm>
+	    <role>
+	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
+	    </role>
+	  </mods:name>
+	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                     type="personal"
+                     authority="viaf"
+                     valueURI="http://viaf.org/viaf/109649570">
+	    <displayForm>Giuseppe Prezzolini</displayForm>
+	    <role>
+	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
+	    </role>
+	  </mods:name>
+
 	  <part type="issue">
 	    <detail type="volume">
 	      <number>1</number>
-	      <caption>Jahrgang 1911</caption>
+	      <caption>Vol. I</caption>
 	    </detail>
 	    <detail type="number">
-	      <number>45</number>
-	      <caption>Nummer 45</caption>
+	      <number>1</number>
+	      <caption>No. 1</caption>
 	    </detail>
 	  </part>
+
 	  <originInfo>
-	    <dateIssued>5. Januar 1911</dateIssued>
-	    <dateIssued keyDate="yes" encoding="w3cdtf">1911-01-05</dateIssued>
+	    <dateIssued>November 1921</dateIssued>
+	    <dateIssued keyDate="yes" encoding="w3cdtf">1921-11</dateIssued>
 	  </originInfo>
-	  <relatedItem type="host" xlink:type="simple" xlink:href="urn:PUL:bluemountain:bmtnabg">
+
+	    <location>
+	      <physicalLocation type="text">Princeton University. Department of Rare Books and Special Collections</physicalLocation>
+	      <physicalLocation authority="marcorg" type="code">NjP</physicalLocation>
+	      <holdingSimple>
+		<copyInformation>
+		  <subLocation>LM (Little Magazine)</subLocation>
+		</copyInformation>
+	      </holdingSimple>
+	    </location>
+
+
+	  <relatedItem type="host"
+                       xlink:type="simple"
+                       xlink:href="urn:PUL:bluemountain:bmtnaap">
 	    <recordInfo>
-	      <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnabg</recordIdentifier>
+	      <recordIdentifier>urn:PUL:bluemountain:dmd:bmtnaap</recordIdentifier>
 	    </recordInfo>
-	  </relatedItem>
-	  <relatedItem type="constituent" ID="c001">
-	    <titleInfo lang="ger">
-	      <title>INHALT:</title>
-	    </titleInfo>
-	    <typeOfResource>text</typeOfResource>
-	    <language>
-	      <languageTerm authority="iso639-2b">ger</languageTerm>
-	    </language>
-	    <part>
-	      <extent unit="page">
-		<start>1</start>
-	      </extent>
-	    </part>
-	    <genre type="CCS">TextContent</genre>
-	  </relatedItem>
-	  <relatedItem type="constituent" ID="c002">
-	    <titleInfo lang="ger">
-	      <title>Vorüber</title>
-	    </titleInfo>
-	    <name type="personal">
-	      <displayForm>Zeichnung von Oskar Kokoschka</displayForm>
-	      <role>
-		<roleTerm type="code" authority="marcrelator">cre</roleTerm>
-	      </role>
-	    </name>
-	    <typeOfResource>still image</typeOfResource>
-	    <part>
-	      <extent unit="page">
-		<start>1</start>
-	      </extent>
-	    </part>
-	    <genre type="CCS">Illustration</genre>
 	  </relatedItem>
 
           <!-- The remaining constituents go here -->
@@ -1161,40 +1170,40 @@
       </titleInfo>
      #+END_SRC
 
-**** <MODS:part>
-     The <MODS:part> element shall take the following form:
+**** <part>
+     The <part> element shall take the following form:
 
      #+BEGIN_SRC xml
-     <MODS:part>
-      <MODS:detail type="volume">...</MODS:detail>
-      <MODS:detail type="issue">...</MODS:detail>
-     </MODS:part>
+     <part>
+      <detail type="volume">...</detail>
+      <detail type="issue">...</detail>
+     </part>
      #+END_SRC
 
-***** <MODS:detail type="volume">
+***** <detail type="volume">
       #+BEGIN_SRC xml
-       <MODS:detail type="volume">
-	<MODS:number>ARABICVOL</MODS:number>
-	<MODS:caption>Vol. MASTHEADVOL</MODS:caption>
-      </MODS:detail>
+       <detail type="volume">
+	<number>ARABICVOL</number>
+	<caption>Vol. MASTHEADVOL</caption>
+      </detail>
       #+END_SRC
       Where
       - ARABICVOL is the volume number expressed as a non-formatted arabic numeral (e.g., 1, 2, 3,
        ... 10, 11, ...)
       - MASTHEADVOL is the volume number as it appears in the
 	masthead.
-***** <MODS:detail type="issue">
-      The <MODS:detail type="issue"> element shall take one of two possible
+***** <detail type="issue">
+      The <detail type="issue"> element shall take one of two possible
       forms:
       - For "normal" issues (i.e., those following the recorded
 	sequence of publication), record both the sequential number of
 	the issue as an arabic numeral and the issue number as it
 	appears in the masthead:
 	#+BEGIN_SRC xml
-	<MODS:detail type="issue">
-	 <MODS:number>ARABICISSUE</MODS:number>
-	 <MODS:caption>No. MASTHEADISSUE</MODS:caption>
-	</MODS:detail>
+	<detail type="issue">
+	 <number>ARABICISSUE</number>
+	 <caption>No. MASTHEADISSUE</caption>
+	</detail>
 	#+END_SRC
 	Where
 	- ARABICISSUE is the issue number expressed as a non-formatted arabic numeral
@@ -1202,22 +1211,22 @@
 	- MASTHEADISSUE is the volume number as it appears in the
 	  masthead. 
       - For "special" issues (e.g., supplements, etc.), for which there is no sequential number for the
-	issue, the <MODS:detail type="issue"> element should take the
+	issue, the <detail type="issue"> element should take the
 	following form:
 	#+BEGIN_SRC xml
-	<MODS:detail type="issue">
-	 <MODS:caption>CAPTIONTEXT</MODS:caption>
-	</MODS:detail>
+	<detail type="issue">
+	 <caption>CAPTIONTEXT</caption>
+	</detail>
 	#+END_SRC
 	Where /CAPTIONTEXT/ is determined using standard cataloging rules.
-**** <MODS:originInfo>
-     The <MODS:originInfo> element shall be used to record the date of
+**** <originInfo>
+     The <originInfo> element shall be used to record the date of
      issuance, as follows:
      #+BEGIN_SRC xml
-     <MODS:originInfo>
-      <MODS:dateIssued>PRINTEDDATE</MODS:dateIssued>
-      <MODS:dateIssued encoding="iso8601" keyDate="yes">ISODATE</MODS:dateIssued>
-     </MODS:originInfo>
+     <originInfo>
+      <dateIssued>PRINTEDDATE</dateIssued>
+      <dateIssued encoding="iso8601" keyDate="yes">ISODATE</dateIssued>
+     </originInfo>
      #+END_SRC
      Where
      - /PRINTEDDATE/ is the date as it appears in the cover page
@@ -1225,6 +1234,12 @@
      - /ISODATE/ is the value of the date in the masthead, expressed
        in iso8601 format (YYYY-MM-DD) -- see
        http://www.w3.org/TR/NOTE-datetime for details.
+**** <location>
+     The location element is used to specify the physical location of
+     the original from which the digital object was created.  For the
+     most part, this information can be derived from the data in
+     Voyager; when the digital object has been created from page
+     images scanned from extramural sources, ask the Project Manager.
 *** <relatedItem type="constituent">
      Traditional library cataloging does not extend to the contents
      of periodicals, yet this level of description is precisely what
@@ -1257,14 +1272,9 @@
      and other students of the material who wish to advance
      scholarship by enhancing the data provided here.
 
-   - TextContent
-   - Illustration
-   - SponsoredAd
-   - Section
+     They are described in greater detail below.
 
-   They are described in greater detail below.
-
-   Here is a hypothetical example, in English:
+   Here is a hypothetical example of a constituent:
    #+BEGIN_SRC xml
 	  <relatedItem type="constituent" ID="c003">
 	    <titleInfo lang="eng">
@@ -1306,8 +1316,12 @@
 **** <name>
     - The <name> elements (there may none, or there may be more than
       one) are used to record the names of the people or organizations
-      who are responsible for the constituent -- usually, this is
-      simply the author of the piece.
+      who are responsible for the constituent.  Very often a constituent
+      contains a single <name> element designating the creator of the
+      piece; not infrequently, however, a constituent will contain the
+      names of translators, illustrators, co-authors, or other
+      contributors.  These names *must* be encoded in separate <name> elements.
+
 
       The /<name>/ is transcribed as it appears on the page and is
       encoded in the /<displayForm>/ element, which here functions as
@@ -1317,6 +1331,18 @@
 
       When possible, encoders should supply a link to a name
       authority, preferably http://viaf.org.  
+
+      #+BEGIN_SRC xml
+    	                 <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                             type="personal"
+                             authority="viaf"
+                             valueURI="http://viaf.org/viaf/22203431">
+	                    <displayForm>L. Moholy-Nagy</displayForm>
+	                    <role>
+		                      <roleTerm type="code" authority="marcrelator">trle</roleTerm>
+	                    </role>
+	                 </mods:name>
+      #+END_SRC
 **** <language>
     - The language used in the text.  If more than one language is
       used, there should be a <language> element for each.
@@ -1368,13 +1394,12 @@
      The /<genre type="CCS">/ is determined from the docWorks
      configuration: for articles and other editorial content, it will
      be /TextContent/; for photographs, cartoons, and other
-     illustrations, it will be /Illustration/; for advertisements, is
-     will be /SponsoredAd/.  +Those <relatedItem type="constituent"> elements that contain /other/ constituents will have the genre
-     /Section/.+[fn:3]
+     illustrations, it will be /Illustration/; for advertisements, it
+     will be /SponsoredAdvertisement/. 
 **** Kinds of Constituents
 ***** TextContent
       These are the most common sorts of constituents: articles,
-      notices, poems, stories, sports scores -- all textual editorial
+      poems, fiction -- all textual editorial
       content.
 
       A TextContent constituent may contain /other constituents/: in
@@ -1382,59 +1407,71 @@
 ****** Examples
 ******* A basic article
 	#+BEGIN_SRC xml
-     <relatedItem type="constituent">
-      <titleInfo>
-       <title>Письма изъ Германiи</title>
-      </titleInfo>
-      <name type="personal">
-       <displayForm>А. Бунге.</displayForm>
-       <role>
-        <roleTerm type="code">cre</roleTerm>
-       </role>
-      </name>
-      <language>
-       <languageTerm type="code" authority="iso639-2b">rus</languageTerm>
-      </language>
-      <part>
-       <extent unit="page">
-        <start>2</start>
-       </extent>
-      </part>
-      <genre type="CCS">TextContent</genre>
-     </relatedItem>
+	  <relatedItem type="constituent" ID="c003">
+	    <titleInfo lang="eng">
+	      <title>Lake</title>
+	    </titleInfo>
+	    <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                       type="personal"
+                       authority="viaf"
+                       valueURI="http://viaf.org/viaf/46485632">
+	      <displayForm>Bayard Boyesen</displayForm>
+	      <role>
+		<roleTerm type="code" authority="marcrelator">cre</roleTerm>
+	      </role>
+	    </mods:name>
+	    <typeOfResource>text</typeOfResource>
+	    <language>
+	      <languageTerm authority="iso639-2b">eng</languageTerm>
+	    </language>
+	    <part>
+	      <extent unit="page">
+		<start>3</start>
+	      </extent>
+	    </part>
+	    <genre type="CCS">TextContent</genre>
+	  </relatedItem>
 	#+END_SRC
 
 ******* An article with an embedded illustration
 	#+BEGIN_SRC xml
-	    <relatedItem type="constituent">
-      <titleInfo>
-       <title>Театрь и Музыка</title>
-      </titleInfo>
-
-      <language>
-       <languageTerm type="code" authority="iso639-2b">rus</languageTerm>
-      </language>
-      <part>
-       <extent unit="page">
-        <start>4</start>
-       </extent>
-      </part>
-      <genre type="CCS">TextContent</genre>
-       
-      <relatedItem type="constituent">
-       <titleInfo>
-        <title>В. И. Шонтковская</title>
-       </titleInfo>
-       <part>
-        <extent unit="page">
-         <start>4</start>
-        </extent>
-       </part>
-       <genre type="CCS">Illustration</genre>
-      </relatedItem>
-     </relatedItem>
+	                 <relatedItem type="constituent" ID="c025">
+	                    <titleInfo lang="eng">
+		                      <title>Apollinaire</title>
+	                    </titleInfo>
+	                    <mods:name xmlns:mets="http://www.loc.gov/METS/"
+                                type="personal"
+                                authority="viaf"
+                                valueURI="http://viaf.org/viaf/41833206">
+		                      <displayForm>M. J.</displayForm>
+		                      <role>
+		                         <roleTerm type="code" authority="marcrelator">cre</roleTerm>
+		                      </role>
+	                    </mods:name>
+	                    <typeOfResource>text</typeOfResource>
+	                    <language>
+		                      <languageTerm authority="iso639-2b">eng</languageTerm>
+	                    </language>
+	                    <part>
+		                      <extent unit="page">
+		                         <start>74</start>
+		                         <end>75</end>
+		                      </extent>
+	                    </part>
+	                    <relatedItem type="constituent" ID="c025.1">
+		                      <titleInfo lang="eng">
+		                         <title>Untitled Cartoon</title>
+		                      </titleInfo>
+		                      <typeOfResource>still image</typeOfResource>
+		                      <part>
+		                         <extent unit="page">
+		                            <start>74</start>
+		                         </extent>
+		                      </part>
+		                      <genre type="CCS">Illustration</genre>
+	                    </relatedItem>
+	                 </relatedItem>
 	#+END_SRC
-
 
 ***** Illustration
       We use /Illustration/ to refer to all kinds of graphic "art":
@@ -1443,30 +1480,57 @@
       two of text, usually beneath the graphic, that describes the
       illustration, or names the creator of the illustration, or both.
 
-      For docWorks processing, the caption should be used as the
-      <title>. 
+      In docWorks processing, captions, which often contain title and
+      creator information, are recorded, in preliminary fashion, in
+      the <title> element, as shown here: 
 ****** Examples
        #+BEGIN_SRC xml
-    <relatedItem type="constituent" ID="c2">
-      <titleInfo>
-       <title>Митрополитъ Евлопй</title>
-      </titleInfo>
-      <language>
-       <languageTerm type="code" authority="iso639-2b">rus</languageTerm>
-      </language>
-      <part>
-       <extent unit="page">
-        <start>1</start>
-       </extent>
-      </part>
-      <genre type="CCS">Illustration</genre>
-     </relatedItem>
+	    <relatedItem type="constituent" ID="c009">
+	      <titleInfo lang="pol">
+		<title>ILUSTRACJA DO „ZAGADNIEŃ WSPÓŁCZESNEJ ARCHITEKTURY" LEONA CHWISTKA (CZĘŚĆ 111. ZAGADNIENIE KONSTRUKCJI)</title>
+	      </titleInfo>
+	      <typeOfResource>still image</typeOfResource>
+	      <part>
+		<extent unit="page">
+		  <start>17</start>
+		</extent>
+	      </part>
+	      <genre type="CCS">Illustration</genre>
+	    </relatedItem>
+	  </relatedItem>
        #+END_SRC
 
-***** SponsoredAd
+       In cleaning up after docWorks processing, encoders should parse
+       these titles into true titles and creators, as in:
+
+       #+BEGIN_SRC xml
+	    <relatedItem type="constituent" ID="c009">
+    <titleInfo lang="pol">
+        <title>ILUSTRACJA DO „ZAGADNIEŃ WSPÓŁCZESNEJ ARCHITEKTURY"</title>
+    </titleInfo>
+    <name type="personal">
+        <displayForm>Leona Chwistka</displayForm>
+        <role>
+            <roleTerm type="code" authority="marcrelator">cre</roleTerm>
+        </role>
+    </name>
+    <typeOfResource>still image</typeOfResource>
+    <part>
+        <extent unit="page">
+            <start>17</start>
+        </extent>
+    </part>
+    <genre type="CCS">Illustration</genre>
+    <note type="caption">CZĘŚĆ 111. ZAGADNIENIE KONSTRUKCJI</note>
+	    </relatedItem>
+       #+END_SRC
+
+       Text that is neither title nor creator should be captured in a
+       <note type="caption">.
+
+***** SponsoredAdvertisement
       Advertisements are an important and plentiful constituent of
-      /Vozrozhdenie/.  They usually appear in blocks or sections (see
-      below); we do not attempt to assign them titles or creators.
+      many magazines.  We do not attempt to assign them titles or creators.
 ****** Examples
        #+BEGIN_SRC xml
      <relatedItem type="constituent" ID="c3">
@@ -1481,53 +1545,9 @@
        <start>3</start>
       </extent>
       </part>
-      <genre type="CCS">SponsoredAd</genre>
+      <genre type="CCS">SponsoredAdvertisement</genre>
      </relatedItem>
        #+END_SRC
-
-***** Section
-      A section is a "composite constituent": it contains other
-      constituents.  Advertising blocks are encoded as sections;
-      named sections of the paper are encoded as sections, too.
-****** Examples
-       #+BEGIN_SRC xml
-     <relatedItem type="constituent">
-      <titleInfo>
-       <title>Литература, критика и искусство</title>
-      </titleInfo>
-      <part>
-       <extent unit="page">
-        <start>3</start>
-       </extent>
-      </part>
-      <genre type="CCS">Section</genre>
-
-      <relatedItem type="constituent">
-       <titleInfo>
-        <title>"Машенька"</title>
-       </titleInfo>
-       <part>
-        <extent unit="page">
-         <start>3</start>
-        </extent>
-       </part>
-       <genre type="CCS">TextContent</genre>
-      </relatedItem>
-
-      <relatedItem type="constituent">
-       <titleInfo>
-        <title>"Золотой узоръ"</title>
-       </titleInfo>
-       <part>
-        <extent unit="page">
-         <start>3</start>
-        </extent>
-       </part>
-       <genre type="CCS">TextContent</genre>
-      </relatedItem>
-     </relatedItem>       
-       #+END_SRC
-
 ** ALTO Profile
    For each page, an encoded representation of the layout and the
    machine-readable text on the page shall be provided, using the
@@ -1579,263 +1599,9 @@
        Clevels=6 Stiles={1024,1024} Corder=RLCP
     #+END_EXAMPLE
 
-* Blue Mountain DocWorks Configuration
-** Containers
-*** Editorial Content Container
-**** Article Copy
-*** PubInfo Container
-*** SponsoredAd Container
-* General Markup Policy for Blue Mountain Magazines
-** Preliminary
-   For each title, Princeton will provide the following:
-
-   1. A "sample copy markup" (PDF): a full issue marked up according
-      to the General Markup Policy;
-   2. A title-specific markup addendum clarifying unusual zoning and
-      structural features; and
-   3. A marked up copy of any issue(s) deviating substantially from
-      either the general or title-specific markup policies.
-
-** VerifyPageFrames (VPF)
-   Straighten and deskew all pages.  When the input files include
-   two-page spreads, do not split them into separate files unless
-   instructed.
-** VerifyLayoutElements (VLE)
-   The VLE step is skipped for serials and books, so zoning is
-   performed in VPN.
-** VerifyPageNumbers (VPN)
-   It is important to refer to any sample copy markup and any
-   title-specific markup addenda in addition to this document, as the
-   location and ways of identifying zones will vary by publication.
-*** Zone Types to Tag
-**** PubInfo Container
-***** Page Number
-      - Zone Name (in docWorks) :: PageNumber
-      - Description :: Used when the publication includes page numbers
-      - Location and Features :: Varies by publication; consult
-	   addenda.
-***** Nameplate
-      - Zone Name (docWorks) :: Nameplate
-      - Description :: The space at the top of the magazine cover,
-		       usually containing the name (the logo),
-		       location, volume, issue, and sometimes
-		       taglines.  Designs range from simple to
-		       intricate, depending on the design of the publication.
-      - Location and Features :: The nameplate often contains the same
-	   information as the /masthead/ but is a different layout
-	   element.  Its purpose is to make the magazine identifiable
-	   when seen from a distance (as at a magazine stand, for
-	   example).  The typeface is often a custom display type.
-
-	   Not every publication design includes a recognizable
-	   nameplate.
-***** Masthead
-      - Zone Name (docWorks) :: Masthead
-      - Description :: A section inside the magazine containing
-		       various pieces of publication information, such
-		       as the editor's names, contact information, and
-		       subscription rates.
-      - Location and Features :: Mastheads vary in size and amount of
-	   information included.  Some may take up an entire page.
-	   In newspapers, the masthead often occurs on the editorial
-	   page; in magazines, it may appear in various locations
-	   (consult title-specfic mark-up addenda).
-***** Folio Line (Inside)
-      - Zone Name :: InsideFolioLine
-      - Description :: A folio line is an identification line,
-		       appearing (when it does appear) on each page of
-		       a newspaper or magazine.  The front-page folio
-		       line is different from those on inside pages.
-      - Location and Features :: Not all magazine layouts feature a
-	   folio line.  It may run at the top or bottom of each page.
-	   It can also run as part of the logo on special pages or
-	   within the masthead.  It often consists of the publication
-	   date in one corner, the name of the publication (centered),
-	   and the page number in the other corner.  It is sometimes
-	   separated from the rest of the page by a cutoff rule.
-***** Front Folio Line(s)
-      - Zone Name :: FrontFolioLine
-      - Description :: An identification line or lines on cover of the
-		       magazine often containing one or more of the
-		       following elements: the volume number
-		       (or the number of years the publication has
-		       been in print); the issue number; the place of
-		       publication; and date of publication.
-      - Location and Features :: Usually joins the nameplate. Often
-	   separated from the logo by borders or cutoff rules.
-
-	   Not every publication layout includes a recognizable front
-	   folio line.  Many of the Blue Mountain designs omit it, or
-	   scatter the informaiton traditionally contained in a front
-	   folio line across the front page.
-***** General Publication Information
-      - Zone Name :: GenericPubInfo
-      - Description :: A catch-all category for other "metadata" about
-		       the magazine not identifiable as nameplate,
-		       masthead, or folio lines.
-      - Location and Features :: Highly variable, but usually found on
-	   outside or inside covers.  Consult title-specific addenda.
-**** Editorial Content Container
-***** Head
-      - Zone Name :: Headline
-      - Description :: A phrase at the beginning of a magazine
-		       section, usually indicating the subject of the
-		       following copy text.
-      - Location and Features :: A newspaper /headline/ is a /kind/ of
-	   head; magazines usually have many other kinds of
-	   heads. /Heads/ are usually recognizable by weight, size, or
-	   position of type: they are often heavier or larger, and are
-	   often (though not always) centered above one or more
-	   columns of type with space before and after.  A single
-	   magazine constituent may have several /levels/ of heading:
-	   most have a top-level head (usually the title of the
-	   piece), to distinguish the piece as a whole from other
-	   magazine content, but many have typographically distinct
-	   /subheads/ that subdivide the constituent itself into
-	   sections (see /Subhead/ below).
-***** Subhead
-      - Zone Name :: Subheadline
-      - Description :: A phrase demarcating a part of a constituent
-		       or section of a magazine. A constituent or
-		       section cannot have a subhead without a head.
-      - Location and Features :: Subheads break up a chunk (a
-	   constituent, a section) into smaller units.  Subheads are
-	   usually distinguished typographically from heads by smaller
-	   type sizes and different spacing.
-***** Article Copy
-      - Zone Name :: Textblock
-      - Description :: A block of body text. /Article Copy/ is a
-		       misnomer; /Editorial Copy/ would be better.
-		       It is usually, though not always, divided into
-		       paragraphs; Blue Mountain zones tables and
-		       lists as Article Copy.
-      - Location and Features :: May be preceded by a Head (though a
-	   Head is not mandatory).  May be subdivided into smaller
-	   units through the use of rules and/or subheads.
-      - Tagging Notes :: 
-	- Blue Mountain zones tables and lists as
-	  Article Copy.
-	- Blue Mountain also tags tables of contents as Article Copy.
-***** Byline
-      - Zone Name :: Author
-      - Description :: A zone containing one or more regions
-		       associated with the writer of an article,
-		       musical composition, letter, or other editorial
-		       content: usually the writer's name, but
-		       sometimes also the writer's position or other
-		       biographical information.
-      - Location and Features :: The byline is usually located either
-	   at the beginning of the content, between the head and the
-	   first zone of copy, or at the end of the copy text.
-	   Bylines can be difficult to distinguish.  They are
-	   sometimes set in italic or boldfaced type or in all-caps;
-	   they are sometimes a full name (first name, last name),
-	   sometimes a last name only, or one or two initials, or a
-	   name with a term of address in the language of the
-	   magazine (Mr., Dr., Madame, M., Herr, etc.)
-***** Art
-      - Zone Name :: Illustration
-      - Description :: A drawing, photograph, a reproduction of a
-		       print or a painting; a graphic poem.
-		       Sometimes has a caption above, below, or to
-		       the side of it.
-      - Location and Features :: May occur anywhere; may occupy a
-	   single column, several columns, or be set outside the
-	   column grid of the page; or may take up a full page or a
-	   multi-page spread.
-
-	   The Avant-garde saw the invention of "graphical text" like
-	   concrete poetry, shape poetry, Futurist "words in
-	   liberty," etc.  While these are in fact hybrid forms, both
-	   graphic and text, Blue Mountain zones them as art.		     
-***** Caption
-      - Zone Name :: Caption
-      - Description :: One or more textual blocks associated with an
-		       Illustration.
-      - Location and Features :: Captions may appear above, below, or
-	   (occasionally) to the side of the illustration to which
-	   they belong.  They may contain several lines and/or zones
-	   of information: the identity of the subject; the name of
-	   the artist/photographer/poet; the title of the artwork
-	   being printed or reproduced.  Consult title-specific
-	   addenda.
-***** Music
-      - Zone Name :: Music
-      - Description :: A zone of musical notation (in Western music,
-		       most often one or more staves, perhaps with
-		       clefs and key signatures, and notes; sometimes
-		       heavily annotated with text.)
-      - Location and Features :: Size and extent varies.  May be a
-	   small musical example occupying a few lines of a column,
-	   or a multi-page musical compostion.  Some zones of music
-	   may be accompanied by heads or captions.
-***** Footnote
-      - Zone Name :: Footnote
-      - Description :: A zone of type, usually at the foot of the
-		       page, serving as an annotation to some text on
-		       the page.
-      - NOTE :: This zone is under consideration.
-**** SponsoredAd Container
-***** Sponsored Ad (Advertisement Copy)
-      - Zone Name :: Advertisement
-      - Description :: An often-heterogenous zone of mixed
-		       typography, graphics, and layout whose
-		       function is to draw attention to some event,
-		       product, or service.  /Sponsored/
-		       advertisements are those advertisements that
-		       appear in the magazine because an outside
-		       agency (a company, a theater, a publisher) has
-		       paid for it to appear.
-      - Location and Description :: Ads may appear anywhere, but most
-	   often they appear in groups at the end of a magazine
-	   issue.  They are often boxed.  They may be any size --
-	   from a few inches to a partial or full page.
-
-*** Zone Types to Ignore
-    - Rules :: Do not zone horizontal and vertical rules -- the
-	       (usually thin) lines used to separate regions of the page.
-    - Ornamental Artwork :: Typographer's ornaments, ornamental
-	 borders, anonymous graphics at the heads of sections.
-	 (Consult title-specific addenda.)
-** VerifyPageHierarchy (VPH)
-   Add the following metadata, if available:
-
-   - Volume Number
-   - Issue Number
-   - Issue Date
-   - Publication Title
-
-   This information will always be supplied by Princeton in the form
-   of /preliminary issue-level MODS/ (see below).
-** VerifyHiearchy (VH)
-   Identify all components as either PubInfo, EditorialContent, or
-   SponsoredAds.
-
-   - Classify all zones in PubInfo or Editorial Content containers
-     manually.  (All ad zones will be grouped automatically into
-     SponsoredAd containers.)
-   - Composition of magazine constituents is highly variable.  Some
-     general guidelines:
-     - A constituent very often is composed of a head, a byline, and
-       one or more sections of body copy.  Look for a typographically
-       distinct head to begin the constituent; a byline will
-       sometimes follow immediately after the head, but it may also
-       appear at the very end.
-     - Use the head as the constituent's title.
-     - Many of the Blue Mountain titles are art magazines; the illustrations
-       often have heads, captions, and bylines. If a head is present,
-       treat it as the title.
-** OCR Correction
-   - Correct all heads, subheads, bylines, and captions.
-   - Delete empty zones.
-   - Ignore hand-written text blocks.
-
 * Footnotes
 [fn:1] This convention has been adopted to suport the naming conventions
 in Veridian, which prohibit the use of integers in identifiers.
 
 [fn:2] RFC 1737 urges all NIDs to be registered with IANA.  /PUL/ is
 not, to my knowledge, registered with IANA.
-
-[fn:3] The <genre>Section</genre> is deprecated, but remains in the
-documentation for historical purposes.
