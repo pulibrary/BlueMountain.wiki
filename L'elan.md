@@ -16,7 +16,7 @@ http://bluemountain.princeton.edu/bluemtn/cgi-bin/bluemtn?a=cl&cl=CL1&sp=bmtnaaf
 **MODS**
 https://github.com/pulibrary/BlueMountain/tree/master/metadata/periodicals/bmtnaaf	
 
-**On image browser **
+**Image browser**
 http://diglib.princeton.edu/tools/ib/pudl0097/4608240
  
 
