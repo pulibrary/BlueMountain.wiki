@@ -98,7 +98,7 @@ Change <list>1-2</list> to <start>1</start> <end>2</end>
 
 4. Structure
 
-Confirm that constituents are structured correctly. Is each article/image it's own "constituent"? Are they embedded properly? If not, create a JIRA ticket. Do not change the ID number. Flag that and let Cliff or Natasha know.
+Confirm that constituents are structured correctly. Is each article/image it's own "constituent"? Are they embedded properly? If not, create a ticket, and add the "Structure" tag. Do not change the ID number. Assign the ticket to Cliff or Natasha.
 
 
 5. Parse image captions:
