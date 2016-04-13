@@ -1268,15 +1268,13 @@
 	    <titleInfo lang="eng">
 	      <title>Lake</title>
 	    </titleInfo>
-	    <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                       type="personal"
-                       authority="viaf"
-                       valueURI="http://viaf.org/viaf/46485632">
+	    <name type="personal" authority="viaf"
+                  valueURI="http://viaf.org/viaf/46485632">
 	      <displayForm>Bayard Boyesen</displayForm>
 	      <role>
 		<roleTerm type="code" authority="marcrelator">cre</roleTerm>
 	      </role>
-	    </mods:name>
+	    </name>
 	    <typeOfResource>text</typeOfResource>
 	    <language>
 	      <languageTerm authority="iso639-2b">eng</languageTerm>
@@ -1321,15 +1319,13 @@
       authority, preferably http://viaf.org.  
 
       #+BEGIN_SRC xml
-    	                 <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                             type="personal"
-                             authority="viaf"
-                             valueURI="http://viaf.org/viaf/22203431">
+    	                 <name type="personal" authority="viaf"
+                               valueURI="http://viaf.org/viaf/22203431">
 	                    <displayForm>L. Moholy-Nagy</displayForm>
 	                    <role>
-		                      <roleTerm type="code" authority="marcrelator">trle</roleTerm>
+		             <roleTerm type="code" authority="marcrelator">trle</roleTerm>
 	                    </role>
-	                 </mods:name>
+	                 </name>
       #+END_SRC
 **** <language>
     - The language used in the text.  If more than one language is
@@ -1399,15 +1395,13 @@
 	    <titleInfo lang="eng">
 	      <title>Lake</title>
 	    </titleInfo>
-	    <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                       type="personal"
-                       authority="viaf"
-                       valueURI="http://viaf.org/viaf/46485632">
+	    <name type="personal" authority="viaf"
+                  valueURI="http://viaf.org/viaf/46485632">
 	      <displayForm>Bayard Boyesen</displayForm>
 	      <role>
 		<roleTerm type="code" authority="marcrelator">cre</roleTerm>
 	      </role>
-	    </mods:name>
+	    </name>
 	    <typeOfResource>text</typeOfResource>
 	    <language>
 	      <languageTerm authority="iso639-2b">eng</languageTerm>
@@ -1427,15 +1421,13 @@
 	                    <titleInfo lang="eng">
 		                      <title>Apollinaire</title>
 	                    </titleInfo>
-	                    <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                                type="personal"
-                                authority="viaf"
-                                valueURI="http://viaf.org/viaf/41833206">
-		                      <displayForm>M. J.</displayForm>
-		                      <role>
-		                         <roleTerm type="code" authority="marcrelator">cre</roleTerm>
-		                      </role>
-	                    </mods:name>
+	                    <name type="personal" authority="viaf"
+                                  valueURI="http://viaf.org/viaf/41833206">
+		                <displayForm>M. J.</displayForm>
+		                  <role>
+		                     <roleTerm type="code" authority="marcrelator">cre</roleTerm>
+		                  </role>
+	                    </name>
 	                    <typeOfResource>text</typeOfResource>
 	                    <language>
 		                      <languageTerm authority="iso639-2b">eng</languageTerm>
