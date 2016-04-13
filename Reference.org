@@ -709,7 +709,7 @@
        	- TYPE :: must be "Magazine"
 
        	- LABEL :: The name of the magazine, equivalent to the
-		   top-level <mods:titleInfo> element.
+		   top-level <titleInfo> element.
 ******* <div TYPE="Volume">?
        	A <div> representing a (possibly) bound volume of issues.  In
        	most cases, we are representing each issue of a magazine
@@ -990,7 +990,7 @@
 	  <titleInfo>
 	    <title>Broom</title>
 	  </titleInfo>
-	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
+	  <name xmlns:mets="http://www.loc.gov/METS/"
                      type="personal"
                      authority="viaf"
                      valueURI="http://viaf.org/viaf/278935970">
@@ -998,34 +998,30 @@
 	    <role>
 	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
 	    </role>
-	  </mods:name>
-	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                     type="personal"
+	  </name>
+	  <name type="personal" authority="viaf"
+                     valueURI="http://viaf.org/viaf/5727003">
+	    <displayForm>Alfred Kreymborg</displayForm>
+	    <role>
+	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
+	    </role>
+	  </name>
+	  <name type="personal"
                      authority="viaf"
                      valueURI="http://viaf.org/viaf/5727003">
 	    <displayForm>Alfred Kreymborg</displayForm>
 	    <role>
 	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
 	    </role>
-	  </mods:name>
-	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                     type="personal"
-                     authority="viaf"
-                     valueURI="http://viaf.org/viaf/5727003">
-	    <displayForm>Alfred Kreymborg</displayForm>
-	    <role>
-	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
-	    </role>
-	  </mods:name>
-	  <mods:name xmlns:mets="http://www.loc.gov/METS/"
-                     type="personal"
+	  </name>
+	  <name type="personal"
                      authority="viaf"
                      valueURI="http://viaf.org/viaf/109649570">
 	    <displayForm>Giuseppe Prezzolini</displayForm>
 	    <role>
 	      <roleTerm authorityURI="http://www.loc.gov/marc/relators/">edt</roleTerm>
 	    </role>
-	  </mods:name>
+	  </name>
 
 	  <part type="issue">
 	    <detail type="volume">
@@ -1136,7 +1132,7 @@
       </language>
      #+END_SRC
 **** <titleInfo>
-     The <MODS:titleInfo> element shall be determined by standard
+     The <titleInfo> element shall be determined by standard
      cataloging rules.
 
      #+BEGIN_SRC xml
